@@ -1,0 +1,4280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار السبر الترشيحي وتحديد المستوى - البكالوريا السورية الحرة 2026</title>
+    <!-- استيراد خطوط عربية عصرية عالية الوضوح مع بدائل نظامية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           1. المتغيرات اللونية ونظام التصميم الأساسي (Dark & Neon Purple Theme)
+           ========================================================================== */
+        :root {
+            --bg-primary: #07070c;
+            --bg-secondary: #0f0f1a;
+            --bg-card: #151525;
+            --bg-card-hover: #1c1c32;
+            --bg-glass: rgba(21, 21, 37, 0.82);
+            
+            --neon-purple: #9d4edd;
+            --neon-purple-bright: #c77dff;
+            --neon-purple-deep: #5a189a;
+            --neon-glow: rgba(157, 78, 221, 0.35);
+            --neon-glow-strong: rgba(199, 125, 255, 0.55);
+            
+            --accent-cyan: #00f5d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            
+            --border-subtle: rgba(157, 78, 221, 0.22);
+            --border-bright: rgba(199, 125, 255, 0.55);
+            
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            
+            --shadow-card: 0 12px 32px -4px rgba(0, 0, 0, 0.65);
+            --shadow-neon: 0 0 24px rgba(157, 78, 221, 0.25);
+            --transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ==========================================================================
+           2. إعادة الضبط والتنسيقات العامة
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Tajawal', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(90, 24, 154, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(157, 78, 221, 0.18) 0%, transparent 45%),
+                linear-gradient(180deg, #07070c 0%, #0b0b14 100%);
+            background-attachment: fixed;
+        }
+
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--neon-purple-deep);
+            border-radius: 99px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-purple);
+        }
+
+        /* حاوية التطبيق الرئيسية */
+        .app-wrapper {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 1.25rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ==========================================================================
+           3. الرأس العلوي (Header) وشريط الحالة
+           ========================================================================== */
+        .top-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            background: var(--bg-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.75rem;
+            box-shadow: var(--shadow-card);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--neon-purple-deep), var(--neon-purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px var(--neon-glow);
+            flex-shrink: 0;
+        }
+
+        .brand-icon svg {
+            width: 26px;
+            height: 26px;
+            color: #fff;
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+
+        .brand-text span {
+            font-size: 0.82rem;
+            color: var(--neon-purple-bright);
+            font-weight: 600;
+            display: block;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .icon-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 0.55rem 0.9rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: var(--transition-fast);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--neon-purple-bright);
+            color: #fff;
+            background: var(--bg-card-hover);
+            box-shadow: 0 0 12px var(--neon-glow);
+        }
+
+        .icon-btn.active {
+            background: rgba(157, 78, 221, 0.2);
+            border-color: var(--neon-purple-bright);
+            color: var(--neon-purple-bright);
+        }
+
+        /* ==========================================================================
+           4. نظام الشاشات (Screens Management)
+           ========================================================================== */
+        .screen {
+            display: none;
+            animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            flex: 1;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ==========================================================================
+           5. شاشة الإعداد والترحيب (Welcome & Setup Screen)
+           ========================================================================== */
+        .hero-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: -120px;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(157, 78, 221, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(157, 78, 221, 0.16);
+            border: 1px solid var(--border-bright);
+            color: var(--neon-purple-bright);
+            padding: 0.35rem 1rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.1rem;
+        }
+
+        .hero-title {
+            font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+            background: linear-gradient(120deg, #ffffff 30%, var(--neon-purple-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            max-width: 820px;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .setup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .setup-panel {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .setup-panel:hover {
+            border-color: rgba(157, 78, 221, 0.45);
+        }
+
+        .setup-panel label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--neon-purple-bright);
+            margin-bottom: 0.75rem;
+        }
+
+        .text-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition-fast);
+        }
+
+        .text-input:focus {
+            border-color: var(--neon-purple-bright);
+            box-shadow: 0 0 0 3px rgba(157, 78, 221, 0.22);
+        }
+
+        .option-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.65rem;
+        }
+
+        .radio-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.85rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .radio-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--neon-purple);
+        }
+
+        .radio-card.selected {
+            background: rgba(157, 78, 221, 0.18);
+            border-color: var(--neon-purple-bright);
+            box-shadow: 0 0 15px rgba(157, 78, 221, 0.2);
+        }
+
+        .radio-card-info strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .radio-card-info small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .radio-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .radio-card.selected .radio-dot {
+            border-color: var(--neon-purple-bright);
+        }
+
+        .radio-card.selected .radio-dot::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--neon-purple-bright);
+        }
+
+        .subjects-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2.2rem;
+        }
+
+        .subject-pill {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+
+        .subject-pill:hover {
+            transform: translateY(-3px);
+            border-color: var(--neon-purple);
+        }
+
+        .subject-pill .s-count {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--neon-purple-bright);
+            display: block;
+        }
+
+        .subject-pill .s-name {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .subject-pill .s-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, var(--neon-purple) 0%, #7b2cbf 100%);
+            color: #ffffff;
+            border: 1px solid var(--neon-purple-bright);
+            padding: 1rem 2.25rem;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            box-shadow: 0 8px 25px rgba(157, 78, 221, 0.45);
+            transition: var(--transition-fast);
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(199, 125, 255, 0.65);
+            filter: brightness(1.08);
+        }
+
+        .primary-btn:active {
+            transform: translateY(0);
+        }
+
+        .secondary-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.85rem 1.5rem;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition-fast);
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--neon-purple-bright);
+            background: var(--bg-card-hover);
+        }
+
+        /* ==========================================================================
+           6. شاشة الاختبار التفاعلية (Exam Interface Screen)
+           ========================================================================== */
+        .exam-top-bar {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .progress-section {
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .progress-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 0.45rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-primary);
+            border-radius: 99px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-purple-deep), var(--neon-purple), var(--neon-purple-bright));
+            border-radius: 99px;
+            transition: width 0.35s ease;
+            box-shadow: 0 0 12px var(--neon-glow-strong);
+        }
+
+        .timer-badge {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-bright);
+            padding: 0.55rem 1.15rem;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--neon-purple-bright);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .timer-badge.warning {
+            border-color: var(--accent-rose);
+            color: var(--accent-rose);
+            animation: pulseAlert 1.2s infinite;
+        }
+
+        @keyframes pulseAlert {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.65; }
+        }
+
+        .exam-layout {
+            display: grid;
+            grid-template-columns: 1fr 330px;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .exam-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* بطاقة السؤال */
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-card);
+            position: relative;
+        }
+
+        .question-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .subject-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: rgba(157, 78, 221, 0.16);
+            color: var(--neon-purple-bright);
+            border: 1px solid rgba(157, 78, 221, 0.35);
+            padding: 0.35rem 0.9rem;
+            border-radius: 99px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .difficulty-tag {
+            font-size: 0.8rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+        }
+
+        .flag-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+            padding: 0.4rem 0.85rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: var(--transition-fast);
+        }
+
+        .flag-btn:hover {
+            border-color: var(--accent-amber);
+            color: var(--accent-amber);
+        }
+
+        .flag-btn.flagged {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: var(--accent-amber);
+            color: var(--accent-amber);
+        }
+
+        .question-number-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.75;
+            margin-bottom: 1.75rem;
+        }
+
+        .question-text.ltr-text {
+            direction: ltr;
+            text-align: left;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-secondary);
+            border: 1.5px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: var(--transition-fast);
+            user-select: none;
+        }
+
+        .option-item.ltr-option {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .option-item:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--neon-purple);
+            transform: translateX(-3px);
+        }
+
+        .option-item.ltr-option:hover {
+            transform: translateX(3px);
+        }
+
+        .option-item.selected {
+            background: rgba(157, 78, 221, 0.2);
+            border-color: var(--neon-purple-bright);
+            box-shadow: 0 0 18px rgba(157, 78, 221, 0.25);
+        }
+
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--neon-purple-bright);
+            flex-shrink: 0;
+            transition: var(--transition-fast);
+        }
+
+        .option-item.selected .option-letter {
+            background: var(--neon-purple);
+            color: #fff;
+            border-color: var(--neon-purple-bright);
+        }
+
+        .option-content {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .question-footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+            flex-wrap: wrap;
+        }
+
+        /* لوحة التنقل الجانبية (Question Navigator Sidebar) */
+        .navigator-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            position: sticky;
+            top: 1.25rem;
+        }
+
+        .navigator-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .navigator-header h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-bottom: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .legend-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+        }
+
+        .subject-filter-select {
+            width: 100%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            padding: 0.6rem 0.85rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .questions-grid-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+            gap: 0.45rem;
+            max-height: 310px;
+            overflow-y: auto;
+            padding-left: 4px;
+            margin-bottom: 1.25rem;
+        }
+
+        .q-node {
+            height: 38px;
+            border-radius: 8px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: var(--transition-fast);
+        }
+
+        .q-node:hover {
+            border-color: var(--neon-purple-bright);
+            color: #fff;
+        }
+
+        .q-node.current {
+            border: 2px solid #fff;
+            box-shadow: 0 0 12px var(--neon-glow-strong);
+            transform: scale(1.06);
+        }
+
+        .q-node.answered {
+            background: rgba(157, 78, 221, 0.32);
+            border-color: var(--neon-purple);
+            color: #fff;
+        }
+
+        .q-node.flagged::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            right: 3px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-amber);
+        }
+
+        .submit-exam-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+            border: none;
+            padding: 0.9rem;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+            transition: var(--transition-fast);
+        }
+
+        .submit-exam-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================================================
+           7. شاشة النتائج والتقرير التشخيصي (Diagnostic Report & Review Screen)
+           ========================================================================== */
+        .report-header-card {
+            background: linear-gradient(145deg, var(--bg-card) 0%, #1a122b 100%);
+            border: 1px solid var(--border-bright);
+            border-radius: var(--radius-xl);
+            padding: 2.25rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-card), var(--shadow-neon);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 820px) {
+            .report-header-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+
+        .score-circle-box {
+            width: 175px;
+            height: 175px;
+            border-radius: 50%;
+            background: conic-gradient(var(--neon-purple-bright) var(--score-deg, 0deg), rgba(255,255,255,0.08) 0deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 35px rgba(157, 78, 221, 0.35);
+        }
+
+        .score-circle-inner {
+            width: 145px;
+            height: 145px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-percent {
+            font-size: 2.25rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.1;
+        }
+
+        .score-fraction {
+            font-size: 0.88rem;
+            color: var(--neon-purple-bright);
+            font-weight: 700;
+            margin-top: 0.25rem;
+        }
+
+        .readiness-badge {
+            display: inline-block;
+            padding: 0.45rem 1.2rem;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .stats-summary-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-mini-box {
+            background: rgba(10, 10, 18, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.9rem 1.1rem;
+        }
+
+        .stat-mini-box span {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .stat-mini-box strong {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        /* تحليل المواد التفصيلي */
+        .section-heading {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: var(--text-primary);
+        }
+
+        .subjects-analysis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .subject-report-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .subject-report-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .subject-report-top h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+
+        .subject-score-pill {
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            background: rgba(157, 78, 221, 0.18);
+            color: var(--neon-purple-bright);
+        }
+
+        .subject-bar-track {
+            width: 100%;
+            height: 9px;
+            background: var(--bg-primary);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .subject-bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            transition: width 0.6s ease;
+        }
+
+        .subject-advice {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            background: var(--bg-secondary);
+            padding: 0.85rem;
+            border-radius: var(--radius-sm);
+            border-right: 3px solid var(--neon-purple);
+            line-height: 1.65;
+        }
+
+        /* قسم مراجعة الأسئلة والتصحيح النموذجي */
+        .review-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            background: var(--bg-card);
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-tab {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+        .filter-tab.active {
+            background: var(--neon-purple);
+            border-color: var(--neon-purple-bright);
+            color: #fff;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .review-item-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+        }
+
+        .review-item-card.correct-card {
+            border-right: 4px solid var(--accent-emerald);
+        }
+
+        .review-item-card.wrong-card {
+            border-right: 4px solid var(--accent-rose);
+        }
+
+        .review-item-card.skipped-card {
+            border-right: 4px solid var(--accent-amber);
+        }
+
+        .review-q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .status-correct {
+            background: rgba(16, 185, 129, 0.18);
+            color: var(--accent-emerald);
+        }
+
+        .status-wrong {
+            background: rgba(244, 63, 94, 0.18);
+            color: var(--accent-rose);
+        }
+
+        .status-skipped {
+            background: rgba(245, 158, 11, 0.18);
+            color: var(--accent-amber);
+        }
+
+        .review-options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 0.65rem;
+            margin: 1rem 0;
+        }
+
+        .rev-opt {
+            padding: 0.7rem 0.95rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .rev-opt.is-right {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: var(--accent-emerald);
+            color: #ecfdf5;
+            font-weight: 700;
+        }
+
+        .rev-opt.is-user-wrong {
+            background: rgba(244, 63, 94, 0.18);
+            border-color: var(--accent-rose);
+            color: #fff1f2;
+            text-decoration: line-through;
+        }
+
+        .explanation-box {
+            background: rgba(157, 78, 221, 0.1);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.2rem;
+            margin-top: 0.85rem;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+
+        .explanation-box strong {
+            color: var(--neon-purple-bright);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ==========================================================================
+           8. نافذة التأكيد المخصصة (Custom Modal - بدون alert/confirm)
+           ========================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 4, 10, 0.82);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-bright);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            max-width: 460px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), var(--shadow-neon);
+            text-align: center;
+        }
+
+        .modal-box h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .modal-box p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-bottom: 1.75rem;
+            line-height: 1.7;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.85rem;
+            justify-content: center;
+        }
+
+        /* إشعار عائم (Toast Notification) */
+        .toast-banner {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            border: 1px solid var(--neon-purple-bright);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 99px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), var(--shadow-neon);
+            z-index: 10000;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+
+        .toast-banner.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==========================================================================
+           9. تنسيقات الطباعة (Print Stylesheet)
+           ========================================================================== */
+        @media print {
+            body {
+                background: #fff !important;
+                color: #111 !important;
+            }
+            .top-navbar, .review-controls, .no-print, .toast-banner {
+                display: none !important;
+            }
+            .report-header-card, .subject-report-card, .review-item-card {
+                background: #fff !important;
+                color: #111 !important;
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+            .score-circle-inner {
+                background: #fff !important;
+            }
+            .score-percent, h1, h2, h3, h4, p, span, strong {
+                color: #111 !important;
+                -webkit-text-fill-color: #111 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- الرأس العلوي للتطبيق -->
+    <header class="top-navbar">
+        <div class="brand-box">
+            <div class="brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                    <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <h1>منصة السبر الترشيحي للبكالوريا الحرة في سوريا</h1>
+                <span>وفق المنهاج السوري الرسمي المطور (علمي / أدبي) • دورة 2026</span>
+            </div>
+        </div>
+
+        <div class="nav-controls no-print">
+            <button type="button" id="soundToggleBtn" class="icon-btn active" title="تفعيل أو كتم المؤثرات الصوتية">
+                <span id="soundIcon">🔊</span>
+                <span id="soundLabel">الصوت مفعل</span>
+            </button>
+            <button type="button" id="resetHomeBtn" class="icon-btn" style="display: none;">
+                <span>🏠</span>
+                <span>البداية</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================================
+         الشاشة الأولى: شاشة الترحيب وإعداد الاختبار
+         ======================================================================== -->
+    <main id="setupScreen" class="screen active">
+        <section class="hero-card">
+            <div class="hero-badge">
+                <span>🇸🇾</span>
+                <span>برنامج العودة إلى مقاعد الدراسة (2012 ← 2026) • المنهاج السوري الرسمي</span>
+            </div>
+            <h2 class="hero-title">اختبار السبر الترشيحي وتحديد المستوى — الشهادة الثانوية السورية</h2>
+            <p class="hero-subtitle">
+                تم إعداد هذا الاختبار التشخيصي الشامل (80 سؤالاً) وفق مفردات المنهاج السوري الأصلي للثالث الثانوي بفرعيه العلمي والأدبي 
+                واختبار السبر الترشيحي المعتمد في الجمهورية العربية السورية. يقيس الاختبار جاهزيتك الفعلية بعد الانقطاع الدراسي، 
+                ويحسب علامتك المئوية والتقديرية من المجموع العام للبكالوريا السورية مع تصحيح فوري وشرح مفصل لكل مسألة وقاعدة.
+            </p>
+
+            <div class="setup-grid">
+                <!-- بيانات المتقدم -->
+                <div class="setup-panel">
+                    <label for="studentNameInput">1. الاسم الثلاثي للمتقدم (يظهر في شهادة التقييم)</label>
+                    <input type="text" id="studentNameInput" class="text-input" placeholder="أدخل اسمك هنا (مثال: طارق محمد الأحمد)" maxlength="50">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.65rem;">
+                        يُحفظ تقدمك تلقائياً في المتصفح لضمان عدم ضياع إجاباتك أثناء الحل.
+                    </p>
+                </div>
+
+                <!-- اختيار المسار / الفرع -->
+                <div class="setup-panel">
+                    <label>2. اختر الفرع الدراسي المستهدف في البكالوريا السورية</label>
+                    <div class="option-cards" id="trackOptions">
+                        <div class="radio-card selected" data-value="scientific">
+                            <div class="radio-card-info">
+                                <strong>السبر الترشيحي — الفرع العلمي (56 سؤالاً)</strong>
+                                <small>رياضيات، فيزياء، كيمياء، علم أحياء، عربي، Emar 12، وطنية</small>
+                            </div>
+                            <div class="radio-dot"></div>
+                        </div>
+                        <div class="radio-card" data-value="literary">
+                            <div class="radio-card-info">
+                                <strong>السبر الترشيحي — الفرع الأدبي (48 سؤالاً)</strong>
+                                <small>فلسفة وعلوم إنسانية، تاريخ، جغرافية، عربي، Emar 12، وطنية</small>
+                            </div>
+                            <div class="radio-dot"></div>
+                        </div>
+                        <div class="radio-card" data-value="all">
+                            <div class="radio-card-info">
+                                <strong>الاختبار الشامل لكل مواد المنهاج السوري (80 سؤالاً)</strong>
+                                <small>تقييم شامل لجميع مواد الفرعين العلمي والأدبي معاً</small>
+                            </div>
+                            <div class="radio-dot"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- اختيار نظام التوقيت -->
+                <div class="setup-panel">
+                    <label>3. نظام الوقت والجلسة الامتحانية</label>
+                    <div class="option-cards" id="timerOptions">
+                        <div class="radio-card selected" data-value="0">
+                            <div class="radio-card-info">
+                                <strong>وضع مفتوح بدون مؤقت (موصى به للتشخيص)</strong>
+                                <small>خذ وقتك الكامل في التفكير واسترجاع المعلومات</small>
+                            </div>
+                            <div class="radio-dot"></div>
+                        </div>
+                        <div class="radio-card" data-value="90">
+                            <div class="radio-card-info">
+                                <strong>محاكاة امتحانية (90 دقيقة)</strong>
+                                <small>تدريب عملي على إدارة الوقت تحت ضغط الامتحان</small>
+                            </div>
+                            <div class="radio-dot"></div>
+                        </div>
+                        <div class="radio-card" data-value="60">
+                            <div class="radio-card-info">
+                                <strong>تحدي السرعة والتركيز (60 دقيقة)</strong>
+                                <small>لقياس سرعة البديهة والاسترجاع السريع</small>
+                            </div>
+                            <div class="radio-dot"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- استعراض محاور الاختبار -->
+            <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-secondary);">
+                المواد المشمولة وفق المنهاج السوري المطور (الثالث الثانوي):
+            </h3>
+            <div class="subjects-preview-grid">
+                <div class="subject-pill">
+                    <span class="s-count">12</span>
+                    <span class="s-name">الرياضيات (علمي)</span>
+                    <span class="s-sub">تحليل، عقدية، متتاليات، أشعة</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">10</span>
+                    <span class="s-name">الفيزياء (علمي)</span>
+                    <span class="s-sub">نواسات، سوائل، مغناطيسية، متناوب</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">10</span>
+                    <span class="s-name">الكيمياء (علمي)</span>
+                    <span class="s-sub">نووية، سرعة، توازن، معايرة، عضوية</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">8</span>
+                    <span class="s-name">علم الأحياء (علمي)</span>
+                    <span class="s-sub">عصبية، مستقبلات، هرمونات، وراثة</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">10</span>
+                    <span class="s-name">اللغة العربية</span>
+                    <span class="s-sub">درويش، الزهاوي، ابن الرومي، نحو وبلاغة</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">8</span>
+                    <span class="s-name">الإنجليزية (Emar 12)</span>
+                    <span class="s-sub">قواعد، أزمنة، مبني للمجهول، منقول</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">8</span>
+                    <span class="s-name">الفلسفة والعلوم الإنسانية</span>
+                    <span class="s-sub">منطق، معرفة، أخلاق، علم نفس واجتماع</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">6</span>
+                    <span class="s-name">التاريخ الحديث والمعاصر</span>
+                    <span class="s-sub">الثورة السورية الكبرى 1925، الجلاء، فلسطين</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">4</span>
+                    <span class="s-name">الجغرافية (أدبي)</span>
+                    <span class="s-sub">سكان، تنمية، موارد مائية ونفطية</span>
+                </div>
+                <div class="subject-pill">
+                    <span class="s-count">4</span>
+                    <span class="s-name">التربية الوطنية</span>
+                    <span class="s-sub">الدستور، النظام السياسي، المواطنة والتنمية</span>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+                <button type="button" id="startExamBtn" class="primary-btn">
+                    <span>🚀</span>
+                    <span>ابدأ اختبار تحديد المستوى الآن</span>
+                </button>
+                <span style="font-size: 0.88rem; color: var(--text-muted);">
+                    * يمكنك التنقل بحرية بين الأسئلة، وضع علامة مراجعة، واستعراض الشرح الكامل فور الانتهاء.
+                </span>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========================================================================
+         الشاشة الثانية: شاشة الاختبار التفاعلية
+         ======================================================================== -->
+    <section id="examScreen" class="screen">
+        <!-- شريط التقدم والمؤقت -->
+        <div class="exam-top-bar">
+            <div class="progress-section">
+                <div class="progress-labels">
+                    <span id="progressText">تمت الإجابة على 0 من 70 سؤالاً</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="timer-badge" id="timerDisplayBox">
+                <span>⏱️</span>
+                <span id="timerText">وضع مفتوح</span>
+            </div>
+        </div>
+
+        <!-- تخطيط السؤال ولوحة التنقل -->
+        <div class="exam-layout">
+            <!-- بطاقة السؤال الحالي -->
+            <article class="question-card">
+                <div class="question-meta">
+                    <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                        <span class="subject-tag" id="qSubjectBadge">الرياضيات</span>
+                        <span class="difficulty-tag" id="qDifficultyBadge">مستوى متوسط</span>
+                    </div>
+                    <button type="button" id="flagQuestionBtn" class="flag-btn">
+                        <span>🚩</span>
+                        <span id="flagBtnLabel">تحديد للمراجعة</span>
+                    </button>
+                </div>
+
+                <div class="question-number-label" id="qCounterLabel">السؤال 1 من 70</div>
+                <h2 class="question-text" id="qTextDisplay">جاري تحميل السؤال...</h2>
+
+                <div class="options-list" id="optionsContainer" role="radiogroup">
+                    <!-- يتم توليد الخيارات ديناميكياً عبر JS -->
+                </div>
+
+                <div class="question-footer-nav">
+                    <div style="display: flex; gap: 0.75rem;">
+                        <button type="button" id="prevQuestionBtn" class="secondary-btn">
+                            <span>→</span>
+                            <span>السابق</span>
+                        </button>
+                        <button type="button" id="nextQuestionBtn" class="primary-btn" style="padding: 0.85rem 1.75rem; font-size: 1rem;">
+                            <span>التالي</span>
+                            <span>←</span>
+                        </button>
+                    </div>
+
+                    <button type="button" id="clearAnswerBtn" class="icon-btn" style="font-size: 0.82rem;">
+                        <span>مسح الاختيار</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- لوحة خريطة الأسئلة الجانبية -->
+            <aside class="navigator-card">
+                <div class="navigator-header">
+                    <h3>خريطة الأسئلة</h3>
+                    <span id="flaggedCountBadge" style="font-size: 0.8rem; color: var(--accent-amber); font-weight: 700;">0 للمراجعة</span>
+                </div>
+
+                <div class="legend-row">
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: rgba(157, 78, 221, 0.55); border: 1px solid var(--neon-purple);"></span>
+                        <span>محلول</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--bg-secondary); border: 1px solid var(--border-subtle);"></span>
+                        <span>غير محلول</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--accent-amber);"></span>
+                        <span>مراجعة</span>
+                    </div>
+                </div>
+
+                <select id="navigatorSubjectFilter" class="subject-filter-select" aria-label="تصفية الأسئلة حسب المادة">
+                    <option value="ALL">عرض جميع الأسئلة</option>
+                </select>
+
+                <div class="questions-grid-map" id="questionsMapGrid">
+                    <!-- أزرار أرقام الأسئلة -->
+                </div>
+
+                <button type="button" id="finishExamBtn" class="submit-exam-btn">
+                    ✅ إنهاء الاختبار وعرض النتيجة والتصحيح
+                </button>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ========================================================================
+         الشاشة الثالثة: شاشة النتائج والتقرير التشخيصي والتصحيح المفصل
+         ======================================================================== -->
+    <section id="reportScreen" class="screen">
+        <!-- بطاقة النتيجة الإجمالية -->
+        <div class="report-header-card">
+            <div>
+                <span class="readiness-badge" id="readinessBadge">تقييم المستوى</span>
+                <h2 style="font-size: 1.75rem; font-weight: 900; margin-bottom: 0.5rem;" id="reportStudentTitle">
+                    التقرير التشخيصي للمتقدم
+                </h2>
+                <p style="color: var(--text-secondary); font-size: 1rem; line-height: 1.75;" id="overallDiagnosisText">
+                    ملخص التحليل الأكاديمي...
+                </p>
+
+                <div class="stats-summary-row">
+                    <div class="stat-mini-box">
+                        <span>الإجابات الصحيحة</span>
+                        <strong style="color: var(--accent-emerald);" id="statCorrectCount">0</strong>
+                    </div>
+                    <div class="stat-mini-box">
+                        <span>الإجابات الخاطئة</span>
+                        <strong style="color: var(--accent-rose);" id="statWrongCount">0</strong>
+                    </div>
+                    <div class="stat-mini-box">
+                        <span>أسئلة متروكة</span>
+                        <strong style="color: var(--accent-amber);" id="statSkippedCount">0</strong>
+                    </div>
+                    <div class="stat-mini-box">
+                        <span>الوقت المستغرق</span>
+                        <strong style="color: var(--neon-purple-bright);" id="statTimeTaken">00:00</strong>
+                    </div>
+                    <div class="stat-mini-box">
+                        <span>المجموع التقديري المكافئ</span>
+                        <strong style="color: var(--accent-cyan);" id="statSyrianEquivalent">0 / 2400</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="score-circle-box" id="scoreCircleVisual">
+                    <div class="score-circle-inner">
+                        <span class="score-percent" id="finalPercentageText">0%</span>
+                        <span class="score-fraction" id="finalFractionText">0 / 70</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1.25rem; display: flex; gap: 0.6rem; justify-content: center;" class="no-print">
+                    <button type="button" id="printReportBtn" class="secondary-btn" style="padding: 0.6rem 1.1rem; font-size: 0.88rem;">
+                        <span>🖨️</span>
+                        <span>طباعة التقرير</span>
+                    </button>
+                    <button type="button" id="retakeExamBtn" class="primary-btn" style="padding: 0.6rem 1.1rem; font-size: 0.88rem;">
+                        <span>🔄</span>
+                        <span>إعادة الاختبار</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- التحليل التفصيلي حسب المادة وخطة التأسيس -->
+        <h3 class="section-heading">
+            <span>📊</span>
+            <span>تحليل الأداء حسب المادة وخطة التأسيس المقترحة</span>
+        </h3>
+        <div class="subjects-analysis-grid" id="subjectsAnalysisContainer">
+            <!-- بطاقات تحليل المواد -->
+        </div>
+
+        <!-- مراجعة الأسئلة والتصحيح النموذجي -->
+        <h3 class="section-heading">
+            <span>📝</span>
+            <span>التصحيح النموذجي والشرح التفصيلي لجميع الأسئلة</span>
+        </h3>
+
+        <div class="review-controls no-print">
+            <div class="filter-tabs" id="reviewFilterTabs">
+                <button type="button" class="filter-tab active" data-filter="all">جميع الأسئلة</button>
+                <button type="button" class="filter-tab" data-filter="wrong">الأخطاء فقط</button>
+                <button type="button" class="filter-tab" data-filter="correct">الإجابات الصحيحة</button>
+                <button type="button" class="filter-tab" data-filter="flagged">المحددة للمراجعة</button>
+            </div>
+
+            <select id="reviewSubjectFilter" class="subject-filter-select" style="width: auto; margin-bottom: 0; min-width: 210px;">
+                <option value="ALL">كل المواد الدراسية</option>
+            </select>
+        </div>
+
+        <div class="review-list" id="reviewQuestionsContainer">
+            <!-- قائمة مراجعة الأسئلة مع الشرح -->
+        </div>
+    </section>
+</div>
+
+<!-- نافذة التأكيد المخصصة -->
+<div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+        <h3 id="modalTitle">تأكيد إنهاء الاختبار</h3>
+        <p id="modalMessage">هل أنت متأكد من رغبتك في تسليم الإجابات والانتقال إلى صفحة التصحيح والنتائج؟</p>
+        <div class="modal-actions">
+            <button type="button" id="modalCancelBtn" class="secondary-btn">متابعة الحل</button>
+            <button type="button" id="modalConfirmBtn" class="primary-btn" style="padding: 0.85rem 1.5rem; font-size: 0.98rem;">نعم، اعتمد النتيجة</button>
+        </div>
+    </div>
+</div>
+
+<!-- إشعار عائم -->
+<div id="toastBanner" class="toast-banner">تم حفظ الإجابة</div>
+
+<script>
+/**
+ * ============================================================================
+ * محرك الصوت التفاعلي (Web Audio API Synthesizer) - بدون روابط خارجية
+ * ============================================================================
+ */
+class SoundEngine {
+    constructor() {
+        this.enabled = true;
+        this.ctx = null;
+    }
+
+    init() {
+        if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) {
+                this.ctx = new AudioCtx();
+            }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+        }
+    }
+
+    playTone(freq, type = 'sine', duration = 0.12, volume = 0.08) {
+        if (!this.enabled) return;
+        try {
+            this.init();
+            if (!this.ctx) return;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+            
+            gain.gain.setValueAtTime(volume, this.ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+            
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            
+            osc.start();
+            osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {
+            // تجاهل أي قيود متصفح على الصوت
+        }
+    }
+
+    playSelect() {
+        this.playTone(540, 'sine', 0.1, 0.07);
+    }
+
+    playNav() {
+        this.playTone(420, 'triangle', 0.08, 0.05);
+    }
+
+    playFlag() {
+        this.playTone(680, 'sine', 0.14, 0.07);
+    }
+
+    playComplete() {
+        this.playTone(523.25, 'sine', 0.18, 0.09);
+        setTimeout(() => this.playTone(659.25, 'sine', 0.18, 0.09), 120);
+        setTimeout(() => this.playTone(783.99, 'sine', 0.3, 0.1), 240);
+    }
+}
+
+/**
+ * ============================================================================
+ * بنك الأسئلة الشامل للبكالوريا (70 سؤالاً مع الشرح المفصل والتصنيف)
+ * ============================================================================
+ */
+const QUESTION_BANK = [
+    // ========================================================================
+    // أولاً: الرياضيات (15 سؤالاً - جبر، تحليل، متتاليات، عقدية، احتمالات)
+    // ========================================================================
+    {
+        id: 1,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "إذا كانت المعادلة من الدرجة الثانية: x² - 5x + 6 = 0، فما هما جذرا هذه المعادلة؟",
+        options: [
+            "x = 2 و x = 3",
+            "x = -2 و x = -3",
+            "x = 1 و x = 6",
+            "x = -1 و x = 6"
+        ],
+        correct: 0,
+        explanation: "نبحث عن عددين مجموعهما 5 وجداؤهما 6، وهما 2 و 3. بالتحليل المباشر: (x - 2)(x - 3) = 0، ومنه x = 2 أو x = 3."
+    },
+    {
+        id: 2,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "ما هي مجموعة حلول المتراجحة: 2x - 4 > 6 في مجموعة الأعداد الحقيقية R؟",
+        options: [
+            "x > 1",
+            "x > 5",
+            "x < 5",
+            "x > 2"
+        ],
+        correct: 1,
+        explanation: "ننقل -4 إلى الطرف الثاني فتصبح: 2x > 6 + 4 ⟹ 2x > 10. نقسم الطرفين على 2 فنجد: x > 5."
+    },
+    {
+        id: 3,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما قيمة النهاية التالية: lim (x → 2) [ (x² - 4) / (x - 2) ] ؟",
+        options: [
+            "0",
+            "2",
+            "4",
+            "غير موجودة"
+        ],
+        correct: 2,
+        explanation: "بالتعويض المباشر نحصل على حالة عدم تعيين (0/0). نحلل البسط كفرق مربعي حدين: (x - 2)(x + 2) / (x - 2). نختصر (x - 2) ثم نعوض x = 2 فينتج 2 + 2 = 4."
+    },
+    {
+        id: 4,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما هو مشتق التابع f(x) = 3x⁴ - 2x² + 7x - 9 بالنسبة إلى x؟",
+        options: [
+            "12x³ - 4x + 7",
+            "12x³ - 2x + 7",
+            "3x³ - 4x + 7",
+            "12x⁴ - 4x² + 7"
+        ],
+        correct: 0,
+        explanation: "نطبق قاعدة اشتقاق القوى (xⁿ)' = n·xⁿ⁻¹: مشتق 3x⁴ هو 12x³، ومشتق -2x² هو -4x، ومشتق 7x هو 7، ومشتق الثابت -9 هو 0."
+    },
+    {
+        id: 5,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "إذا كان التابع f(x) = ln(2x + 1)، فما هو مشتقه f'(x)؟",
+        options: [
+            "1 / (2x + 1)",
+            "2 / (2x + 1)",
+            "2 ln(2x + 1)",
+            "1 / x"
+        ],
+        correct: 1,
+        explanation: "مشتق التابع اللوغاريتمي [ln(u)]' يساوي u' / u. هنا u = 2x + 1 ومشتقه u' = 2، إذن المشتق هو 2 / (2x + 1)."
+    },
+    {
+        id: 6,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "في متتالية حسابية (Uₙ)، إذا كان الحد الأول U₀ = 3 والأساس r = 4، فما قيمة الحد السادس U₅؟",
+        options: [
+            "19",
+            "23",
+            "27",
+            "20"
+        ],
+        correct: 1,
+        explanation: "الحد العام للمتتالية الحسابية هو Uₙ = U₀ + n·r. بالتعويض عن n = 5: U₅ = 3 + 5 × 4 = 3 + 20 = 23."
+    },
+    {
+        id: 7,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "ما قيمة التكامل المحدود: ∫ من 0 إلى 2 للدالة (3x²) dx ؟",
+        options: [
+            "6",
+            "8",
+            "12",
+            "4"
+        ],
+        correct: 1,
+        explanation: "الدالة الأصلية لـ 3x² هي F(x) = x³. نحسب F(2) - F(0) = 2³ - 0³ = 8 - 0 = 8."
+    },
+    {
+        id: 8,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "في مجموعة الأعداد العقدية (المركبة) حيث i² = -1، ما هي طويلة العدد العقدي z = 3 - 4i؟",
+        options: [
+            "7",
+            "1",
+            "5",
+            "25"
+        ],
+        correct: 2,
+        explanation: "طويلة العدد العقدي z = a + bi تُعطى بالعلاقة |z| = √(a² + b²). إذن |z| = √(3² + (-4)²) = √(9 + 16) = √25 = 5."
+    },
+    {
+        id: 9,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما حل المعادلة الأسية: e^(2x - 6) = 1 في R؟",
+        options: [
+            "x = 0",
+            "x = 3",
+            "x = 6",
+            "x = 1"
+        ],
+        correct: 1,
+        explanation: "نعلم أن e⁰ = 1، وبما أن التابع الأسي متزايد تماماً فإن 2x - 6 = 0 ⟹ 2x = 6 ⟹ x = 3."
+    },
+    {
+        id: 10,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "ما قيمة المقدار المثلثي: sin²(30°) + cos²(30°) ؟",
+        options: [
+            "0.5",
+            "0",
+            "1",
+            "√3 / 2"
+        ],
+        correct: 2,
+        explanation: "من المتطابقة المثلثية الأساسية لأي زاوية θ: sin²(θ) + cos²(θ) = 1 دائماً."
+    },
+    {
+        id: 11,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "يحتوي صندوق على 4 كرات حمراء و6 كرات زرقاء متماثلة. سُحبت كرة واحدة عشوائياً، ما احتمال أن تكون حمراء؟",
+        options: [
+            "0.4",
+            "0.6",
+            "0.25",
+            "0.5"
+        ],
+        correct: 0,
+        explanation: "العدد الكلي للكرات هو 4 + 6 = 10 كرات. احتمال سحب كرة حمراء = عدد الكرات الحمراء / العدد الكلي = 4 / 10 = 0.4."
+    },
+    {
+        id: 12,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "ما هو المستقيم المقارب الأفقي للخط البياني للتابع f(x) = (4x - 1) / (2x + 3) عند +∞؟",
+        options: [
+            "y = 4",
+            "y = 2",
+            "x = -1.5",
+            "y = 0"
+        ],
+        correct: 1,
+        explanation: "نحسب نهاية التابع عند +∞ بأخذ نسبة أمثال أعلى أس في البسط والمقام: lim (4x / 2x) = 2. إذن المستقيم y = 2 مقارب أفقي."
+    },
+    {
+        id: 13,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "في الهندسة الفراغية، إذا كان الشعاعان u(2, -1, 3) و v(1, 5, 1)، فما ناتج جدائهما السلمي u · v؟",
+        options: [
+            "0",
+            "10",
+            "-2",
+            "6"
+        ],
+        correct: 0,
+        explanation: "الجداء السلمي u · v = x₁x₂ + y₁y₂ + z₁z₂ = (2)(1) + (-1)(5) + (3)(1) = 2 - 5 + 3 = 0 (الشعاعان متعامدان)."
+    },
+    {
+        id: 14,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما عدد التباديل الممكنة لترتيب 4 كتب مختلفة على رف واحد؟",
+        options: [
+            "12",
+            "16",
+            "24",
+            "8"
+        ],
+        correct: 2,
+        explanation: "عدد طرق ترتيب n عنصر مختلف هو العاملي n! = 4! = 4 × 3 × 2 × 1 = 24 طريقة."
+    },
+    {
+        id: 15,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "إذا كان z₁ = 2 + 3i و z₂ = 4 - i، فما ناتج جمعهما z₁ + z₂؟",
+        options: [
+            "6 + 2i",
+            "6 + 4i",
+            "-2 + 4i",
+            "8 - 3i"
+        ],
+        correct: 0,
+        explanation: "نجمع القسم الحقيقي مع الحقيقي والتخيلي مع التخيلي: (2 + 4) + (3 - 1)i = 6 + 2i."
+    },
+
+    // ========================================================================
+    // ثانياً: الفيزياء والكيمياء (15 سؤالاً - ميكانيك، كهرباء، عضوية، توازن)
+    // ========================================================================
+    {
+        id: 16,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "تتحرك سيارة بسرعة ثابتة مقدارها 72 km/h. كم تبلغ سرعتها مقدرة بـ m/s (الجملة الدولية)؟",
+        options: [
+            "72 m/s",
+            "20 m/s",
+            "36 m/s",
+            "10 m/s"
+        ],
+        correct: 1,
+        explanation: "للتحويل من km/h إلى m/s نقسم على 3.6: 72 ÷ 3.6 = 20 m/s."
+    },
+    {
+        id: 17,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "ينص القانون الثاني لنيوتن في التحريك الانسحابي على أن محصلة القوى الخارجية المؤثرة في جسم تساوي:",
+        options: [
+            "الكتلة ÷ التسارع (m / a)",
+            "الكتلة × التسارع (m · a)",
+            "الكتلة × السرعة (m · v)",
+            "نصف الكتلة × مربع السرعة"
+        ],
+        correct: 1,
+        explanation: "حسب القانون الثاني لنيوتن: ΣF = m · a، حيث m كتلة الجسم بالكيلوغرام و a تسارع مركز عطالته بـ m/s²."
+    },
+    {
+        id: 18,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "نواس مرن أفقي ثابت صلابته k = 100 N/m وكتلة الجسم المعلق به m = 1 kg. ما هو دوره الخاص T₀؟ (اعتبر π² ≈ 10)",
+        options: [
+            "0.2 s",
+            "0.63 s",
+            "2 s",
+            "1 s"
+        ],
+        correct: 1,
+        explanation: "الدور الخاص للنواس المرن T₀ = 2π √(m/k) = 2π √(1/100) = 2π × 0.1 = 0.2π ≈ 0.2 × 3.14 ≈ 0.63 s."
+    },
+    {
+        id: 19,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "تُقاس شدة الحقل المغناطيسي (B) في الجملة الدولية للوحدات (SI) بوحدة:",
+        options: [
+            "الويبر (Wb)",
+            "التسلا (T)",
+            "الهنري (H)",
+            "الأمبير (A)"
+        ],
+        correct: 1,
+        explanation: "وحدة قياس شدة الحقل المغناطيسي هي التسلا (Tesla)، بينما الويبر هو وحدة التدفق المغناطيسي، والهنري وحدة الذاتية."
+    },
+    {
+        id: 20,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "في دارة كهربائية، إذا مر تيار شدته 2 A في مقاومة أومية مقدارها 15 Ω، فما مقدار التوتر الكهربائي بين طرفيها؟",
+        options: [
+            "7.5 V",
+            "30 V",
+            "17 V",
+            "13 V"
+        ],
+        correct: 1,
+        explanation: "حسب قانون أوم: U = R × I = 15 Ω × 2 A = 30 فولت."
+    },
+    {
+        id: 21,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "ما هي الظاهرة الفيزيائية التي تثبت الطبيعة الجسيمية (الفوتونية) للضوء؟",
+        options: [
+            "التداخل الضوئي",
+            "الانعراج (الحيود)",
+            "المفعول الكهرضوئي",
+            "انكسار الضوء"
+        ],
+        correct: 2,
+        explanation: "المفعول الكهرضوئي (انتزاع الإلكترونات من سطح معدن عند إضاءته بتواتر مناسب) فسره أينشتاين عبر تكميم الطاقة والفوتونات."
+    },
+    {
+        id: 22,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "موجة صوتية تواترها f = 500 Hz وسرعة انتشارها في الهواء v = 340 m/s. ما هو طول موجتها λ؟",
+        options: [
+            "0.68 m",
+            "1.47 m",
+            "170 m",
+            "840 m"
+        ],
+        correct: 0,
+        explanation: "طول الموجة λ = v / f = 340 / 500 = 0.68 متر."
+    },
+    {
+        id: 23,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "في التحريض الكهرطيسي، ينص قانون لينز على أن جهة التيار المتحرض تكون بحيث:",
+        options: [
+            "تزيد من التدفق المغناطيسي المحرض دائماً",
+            "تعاكس السبب الذي أدى إلى حدوثه",
+            "تكون دائماً باتجاه عقارب الساعة",
+            "تلاشي الحقل المغناطيسي الأرضي"
+        ],
+        correct: 1,
+        explanation: "قانون لينز هو تعبير عن مبدأ مصونية الطاقة: التيار المتحرض يولد أفعالاً تعاكس التغير في التدفق المغناطيسي المسبب له."
+    },
+    {
+        id: 24,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "في الكيمياء، ما هو عدد مولات 88 g من غاز ثنائي أكسيد الكربون CO₂؟ (علماً أن C = 12 , O = 16)",
+        options: [
+            "1 mol",
+            "2 mol",
+            "4 mol",
+            "0.5 mol"
+        ],
+        correct: 1,
+        explanation: "الكتلة المولية لـ CO₂ هي M = 12 + (2 × 16) = 44 g/mol. عدد المولات n = m / M = 88 / 44 = 2 mol."
+    },
+    {
+        id: 25,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "محلول مائي لحمض كلور الماء HCl تركيزه المولي 0.01 mol/L (10⁻² M). ما قيمة الـ pH لهذا المحلول؟",
+        options: [
+            "1",
+            "2",
+            "12",
+            "7"
+        ],
+        correct: 1,
+        explanation: "حمض كلور الماء حمض قوي أحادي الوظيفة يتأين كلياً، لذا [H₃O⁺] = 10⁻² M. ومنه pH = -log[H₃O⁺] = -log(10⁻²) = 2."
+    },
+    {
+        id: 26,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما هي الزمرة الوظيفية التي تميز الأغوال (الكحولات) في الكيمياء العضوية؟",
+        options: [
+            "زمرة الكربونيل (-CO-)",
+            "زمرة الهيدروكسيل (-OH)",
+            "زمرة الكربوكسيل (-COOH)",
+            "زمرة الأمين (-NH₂)"
+        ],
+        correct: 1,
+        explanation: "تتميز الأغوال بارتباط زمرة الهيدروكسيل (-OH) بذرة كربون مشبعة."
+    },
+    {
+        id: 27,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما هو الاسم النظامي (IUPAC) للمركب العضوي ذي الصيغة: CH₃ - CH₂ - CH₂ - CH₃ ؟",
+        options: [
+            "البروبان",
+            "البوتان",
+            "البنتان",
+            "الإيثان"
+        ],
+        correct: 1,
+        explanation: "المركب ألكان مشبع يحتوي على 4 ذرات كربون (ميث، إيث، بروب، بوت)، لذا اسمه النظامي البوتان."
+    },
+    {
+        id: 28,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "في تفاعل كيميائي متوازن وناشر للحرارة، ماذا يحدث عند رفع درجة حرارة الجملة حسب مبدأ لوشاتولييه؟",
+        options: [
+            "ينزاح التوازن بالاتجاه المباشر (المستهلك للحرارة)",
+            "ينزاح التوازن بالاتجاه العكسي (الماص للحرارة)",
+            "لا يتأثر موضع التوازن أبداً",
+            "تتوقف التفاعلات الأمامية والعكسية"
+        ],
+        correct: 1,
+        explanation: "حسب مبدأ لوشاتولييه، رفع درجة الحرارة يزيح التوازن بالاتجاه الماص للحرارة؛ وبما أن المباشر ناشر فإن العكسي هو الماص."
+    },
+    {
+        id: 29,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ينتج عن تفاعل حمض كربوكسيلي مع غول (كحول) بوجود وسيط حمضي مركب عضوي ينتمي إلى:",
+        options: [
+            "الألدهيدات",
+            "الإسترات",
+            "الإيترات",
+            "الأميدات"
+        ],
+        correct: 1,
+        explanation: "يُسمى هذا التفاعل بتفاعل الأسترة: حمض كربوكسيلي + غول ⇌ إستر + ماء."
+    },
+    {
+        id: 30,
+        subject: "الفيزياء والكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "في التفاعلات الكيميائية، تُعرف عملية الأكسدة بأنها:",
+        options: [
+            "اكتساب إلكترونات ونقصان في عدد الأكسدة",
+            "فقدان إلكترونات وزيادة في عدد الأكسدة",
+            "اتحاد المادة مع غاز النيتروجين فقط",
+            "ذوبان الملح في الماء"
+        ],
+        correct: 1,
+        explanation: "الأكسدة هي عملية فقدان إلكترونات من قبل الذرة أو الأيون، ويرافقها ارتفاع في عدد الأكسدة."
+    },
+
+    // ========================================================================
+    // ثالثاً: اللغة العربية (12 سؤالاً - نحو، إعراب، صرف، بلاغة وأدب)
+    // ========================================================================
+    {
+        id: 31,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        question: "ما إعراب كلمة (المجتهدون) في الجملة: «كافأ المديرُ المجتهدينَ في المدرسة»؟",
+        options: [
+            "مفعول به منصوب وعلامة نصبه الفتحة",
+            "مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم",
+            "فاعل مرفوع وعلامة رفعه الواو",
+            "مضاف إليه مجرور وعلامة جره الياء"
+        ],
+        correct: 1,
+        explanation: "كافأ: فعل ماضٍ، المديرُ: فاعل مرفوع، المجتهدين: وقع عليهم فعل الفاعل فهي مفعول به منصوب، وعلامة نصبه الياء لأنه جمع مذكر سالم."
+    },
+    {
+        id: 32,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "ما نوع المشتق في كلمة (مَكتوب) في قولنا: «الدرسُ مكتوبٌ بخطٍ واضح»؟",
+        options: [
+            "اسم فاعل",
+            "اسم مفعول",
+            "صيغة مبالغة",
+            "اسم آلة"
+        ],
+        correct: 1,
+        explanation: "كلمة (مكتوب) على وزن (مَفعول) من الفعل الثلاثي المبني للمجهول (كُتِبَ)، لذا فهي اسم مفعول."
+    },
+    {
+        id: 33,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "أدخل الحرف الناصب (لَنْ) على الفعل المضارع في جملة: «يضيعُ حقٌ وراءه مطالب»:",
+        options: [
+            "لن يضيعُ حقٌ",
+            "لن يضيعَ حقٌ",
+            "لن يضيعْ حقٌ",
+            "لن يضيعي حقٌ"
+        ],
+        correct: 1,
+        explanation: "(لن) حرف ناصب ينصب الفعل المضارع الصحيح الآخر بالفتحة الظاهرة: لن يضيعَ."
+    },
+    {
+        id: 34,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "ما المحل الإعرابي للجملة الواقعة بين قوسين في قولنا: «أقبل الطالبُ (يبتسمُ)»؟",
+        options: [
+            "في محل رفع خبر",
+            "في محل نصب حال",
+            "في محل جر صفة",
+            "في محل نصب مفعول به"
+        ],
+        correct: 1,
+        explanation: "القاعدة النحوية: الجمل بعد المعارف أحوال وبعد النكرات صفات. كلمة (الطالبُ) معرفة، فجملة (يبتسمُ) في محل نصب حال."
+    },
+    {
+        id: 35,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        question: "ما نوع الأسلوب البلاغي في قول المتنبي: «الخيلُ والليلُ والبيداءُ تعرفني»؟",
+        options: [
+            "استعارة مكنية (حيث شبّه الخيل والليل والبيداء بإنسان يعرف)",
+            "تشبيه بليغ",
+            "طباق إيجاب",
+            "جناس تام"
+        ],
+        correct: 0,
+        explanation: "شبّه الشاعر غير العاقل (الخيل والليل والبيداء) بالإنسان الذي يعرف، فحذف المشبه به (الإنسان) وأبقى على شيء من لوازمه (تعرفني) على سبيل الاستعارة المكنية."
+    },
+    {
+        id: 36,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "أي الكلمات الآتية تُعدّ ممنوعة من الصرف لعلة واحدة (صيغة منتهى الجموع)؟",
+        options: [
+            "مَدارس",
+            "أقلام",
+            "معلمون",
+            "كتب"
+        ],
+        correct: 0,
+        explanation: "(مدارس) على وزن (مفاعل) وهي صيغة منتهى الجموع (كل جمع تكسير بعد ألف تكسيره حرفان أو ثلاثة أوسطها ساكن)، فتُمنع من الصرف."
+    },
+    {
+        id: 37,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        question: "ما نوع الفعل (وَعَدَ) من حيث الصحة والاعتلال؟",
+        options: [
+            "فعل صحيح سالم",
+            "فعل معتل مثال",
+            "فعل معتل أجوف",
+            "فعل معتل ناقص"
+        ],
+        correct: 1,
+        explanation: "الفعل (وعد) أوله حرف علة (الواو)، ويُسمى الفعل المعتل الأول بالمثال."
+    },
+    {
+        id: 38,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "ما إعراب (أخوك) في جملة: «إنَّ أخاك ذو علمٍ وأدب» (بصيغتها الصحيحة الواردة)؟",
+        options: [
+            "اسم إنَّ منصوب وعلامة نصبه الألف لأنه من الأسماء الخمسة",
+            "خبر إنَّ مرفوع وعلامة رفعه الواو",
+            "مبتدأ مرفوع وعلامة رفعه الألف",
+            "اسم إنَّ منصوب وعلامة نصبه الفتحة"
+        ],
+        correct: 0,
+        explanation: "الأسماء الخمسة (أب، أخ، حم، فو، ذو) تُرفع بالواو وتُنصب بالألف وتُجر بالياء. هنا (أخاك) اسم إنَّ منصوب بالألف."
+    },
+    {
+        id: 39,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "ما المحسن البديعي بين كلمتي (الليل) و(النهار) في جملة واحدة؟",
+        options: [
+            "جناس ناقص",
+            "طباق إيجاب",
+            "مقابلة",
+            "سجع"
+        ],
+        correct: 1,
+        explanation: "الجمع بين الكلمة وضدها في المعنى (الليل ≠ النهار) يُسمى طباق إيجاب."
+    },
+    {
+        id: 40,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        question: "لماذا كُتبت الهمزة على واو في كلمة (تفاؤل)؟",
+        options: [
+            "لأنها همزة متوسطة مضمومة بعد ألف ساكنة (والضمة أقوى من السكون)",
+            "لأنها همزة متطرفة",
+            "لأن ما قبلها مكسور",
+            "لأنها همزة وصل"
+        ],
+        correct: 0,
+        explanation: "في الهمزة المتوسطة نقارن بين حركتها وحركة الحرف الذي قبلها: هنا الهمزة مضمومة وما قبلها ألف ساكنة، والضمة أقوى من السكون فتُكتب على واو."
+    },
+    {
+        id: 41,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "أين نبحث عن كلمة (استخراج) في المعجم العربي الذي يأخذ بأوائل الكلمات؟",
+        options: [
+            "باب الخاء مع مراعاة الراء فالجيم (جذر: خرج)",
+            "باب الألف مع مراعاة السين فالتاء",
+            "باب السين مع مراعاة التاء فالخاء",
+            "باب الجيم مع مراعاة الراء فالخاء"
+        ],
+        correct: 0,
+        explanation: "نجرد الكلمة من أحرف الزيادة (ا، س، ت) فنحصل على الجذر الثلاثي (خ ر ج)، ونبحث في باب الحرف الأول (الخاء)."
+    },
+    {
+        id: 42,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        question: "أي من الأفعال الآتية يُعدّ من الأفعال الناقصة (كان وأخواتها)؟",
+        options: [
+            "أصبحَ",
+            "كتبَ",
+            "إنَّ",
+            "لعلَّ"
+        ],
+        correct: 0,
+        explanation: "(أصبح) من أخوات كان التي ترفع المبتدأ ويسمى اسمها وتنصب الخبر ويسمى خبرها، بينما (إنَّ ولعلَّ) أحرف مشبهة بالفعل."
+    },
+
+    // ========================================================================
+    // رابعاً: اللغة الإنجليزية (12 سؤالاً - قواعد، أزمنة، مبني للمجهول، مفردات)
+    // ========================================================================
+    {
+        id: 43,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        isLtr: true,
+        question: "Choose the correct verb form: She usually _______ to the library every morning.",
+        options: [
+            "go",
+            "goes",
+            "going",
+            "gone"
+        ],
+        correct: 1,
+        explanation: "وجود الظرف (usually) يدل على المضارع البسيط (Present Simple)، ومع الفاعل المفرد الغائب (She) نضيف (-es) للفعل ليصبح (goes)."
+    },
+    {
+        id: 44,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "They _______ in Damascus since 2012.",
+        options: [
+            "live",
+            "lived",
+            "have lived",
+            "are living"
+        ],
+        correct: 2,
+        explanation: "كلمة (since) تدل على حدث بدأ في الماضي وما زال مستمراً حتى الحاضر، لذا نستخدم الحاضر التام (Present Perfect): have lived."
+    },
+    {
+        id: 45,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "If you study hard, you _______ the Baccalaureate exam easily.",
+        options: [
+            "will pass",
+            "would pass",
+            "passed",
+            "had passed"
+        ],
+        correct: 0,
+        explanation: "هذه الجملة الشرطية من النوع الأول (First Conditional): If + Present Simple ⟹ will + base verb."
+    },
+    {
+        id: 46,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "Convert into Passive Voice: 'Scientists discovered a new medicine.'",
+        options: [
+            "A new medicine is discovered by scientists.",
+            "A new medicine was discovered by scientists.",
+            "A new medicine has discovered by scientists.",
+            "A new medicine were discovered by scientists."
+        ],
+        correct: 1,
+        explanation: "الفعل الأصلي (discovered) في الماضي البسيط، والمفعول به (a new medicine) مفرد، لذا في المبني للمجهول نستخدم (was + V3)."
+    },
+    {
+        id: 47,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "While I _______ my homework, the electricity went out.",
+        options: [
+            "do",
+            "did",
+            "was doing",
+            "have done"
+        ],
+        correct: 2,
+        explanation: "عندما يقطع حدثٌ قصير (went out) حدثاً طويلاً كان مستمراً في الماضي بعد (While)، نستخدم الماضي المستمر (was doing)."
+    },
+    {
+        id: 48,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        isLtr: true,
+        question: "Reported Speech: Sami said, 'I am preparing for my university studies.'",
+        options: [
+            "Sami said that he is preparing for his university studies.",
+            "Sami said that he was preparing for his university studies.",
+            "Sami said that I was preparing for my university studies.",
+            "Sami said that he has prepared for his university studies."
+        ],
+        correct: 1,
+        explanation: "في الكلام المنقول (Reported Speech)، يتحول الضمير (I) إلى (he) ويتراجع الزمن من المضارع المستمر (am preparing) إلى الماضي المستمر (was preparing)."
+    },
+    {
+        id: 49,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        isLtr: true,
+        question: "The student _______ won the first prize is my cousin.",
+        options: [
+            "which",
+            "whose",
+            "who",
+            "where"
+        ],
+        correct: 2,
+        explanation: "نستخدم ضمير الوصل (who) للإشارة إلى الفاعل العاقل (The student)."
+    },
+    {
+        id: 50,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "This exam is _______ than the one we took last month.",
+        options: [
+            "more difficult",
+            "most difficult",
+            "difficulter",
+            "as difficult"
+        ],
+        correct: 0,
+        explanation: "الصفة (difficult) طويلة (أكثر من مقطعين)، وعند المقارنة بين اثنين بوجود (than) نستخدم (more + adjective)."
+    },
+    {
+        id: 51,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "What is the closest meaning (synonym) to the word 'essential'?",
+        options: [
+            "Optional",
+            "Crucial / Necessary",
+            "Harmful",
+            "Temporary"
+        ],
+        correct: 1,
+        explanation: "كلمة (essential) تعني أساسي أو جوهري، ومرادفها الأقرب هو (Crucial / Necessary)."
+    },
+    {
+        id: 52,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        isLtr: true,
+        question: "If I _______ enough time yesterday, I would have visited you.",
+        options: [
+            "have",
+            "had",
+            "had had",
+            "would have"
+        ],
+        correct: 2,
+        explanation: "الجملة الشرطية من النوع الثالث (Third Conditional) للتعبير عن الندم في الماضي: If + Past Perfect (had had) ⟹ would have + V3."
+    },
+    {
+        id: 53,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        isLtr: true,
+        question: "You _______ wear a seatbelt while driving; it is the law.",
+        options: [
+            "must",
+            "might",
+            "needn't",
+            "could"
+        ],
+        correct: 0,
+        explanation: "نستخدم الفعل الناقص (must) للتعبير عن الإلزام القوي والقانون."
+    },
+    {
+        id: 54,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "By the time we arrived at the station, the train _______.",
+        options: [
+            "leaves",
+            "has left",
+            "had already left",
+            "is leaving"
+        ],
+        correct: 2,
+        explanation: "عند وقوع حدثين في الماضي، الحدث الأقدم (مغادرة القطار) يُصاغ في الماضي التام (Past Perfect: had already left)."
+    },
+
+    // ========================================================================
+    // خامساً: العلوم الطبيعية / الأحياء (8 أسئلة - عصبية، وراثة، خلية، هرمونات)
+    // ========================================================================
+    {
+        id: 55,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "ما هي الوحدة البنائية والوظيفية الأساسية في الجهاز العصبي للإنسان؟",
+        options: [
+            "النفرون (الكليون)",
+            "العصبون (الخلية العصبية)",
+            "السنخ الرئوي",
+            "الليف العضلي المخطط"
+        ],
+        correct: 1,
+        explanation: "العصبون (Neuron) هو الوحدة البنائية والوظيفية الأساسية المسؤولة عن استقبال السيالة العصبية ونقلها."
+    },
+    {
+        id: 56,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "أي جزء من الدماغ مسؤول بشكل رئيسي عن توازن الجسم وتنسيق الحركات الإرادية؟",
+        options: [
+            "المخيخ",
+            "البصلة السيسائية",
+            "الجسم الثفني",
+            "الغدة النخامية"
+        ],
+        correct: 0,
+        explanation: "المخيخ (Cerebellum) هو المركز العصبي المسؤول عن حفظ توازن الجسم وتنسيق التقلصات العضلية أثناء الحركة."
+    },
+    {
+        id: 57,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "في الوراثة المندلية، إذا تم تهجين نبات بازلاء طويل الساق هجين (Tt) مع نبات قصير الساق متنحٍ (tt)، فما نسبة ظهور الأفراد قصيرة الساق؟",
+        options: [
+            "0%",
+            "25%",
+            "50%",
+            "100%"
+        ],
+        correct: 2,
+        explanation: "هذا تهجين اختباري (Tt × tt): ينتج 50% أفراد طويلة هجينة (Tt) و 50% أفراد قصيرة الساق نقية (tt)."
+    },
+    {
+        id: 58,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "ما هي القاعدة الآزوتية التي توجد في الحمض الريبي النووي (RNA) ولا توجد في (DNA)؟",
+        options: [
+            "الأدينين (A)",
+            "الغوانين (G)",
+            "اليوراسيل (U)",
+            "السيتوزين (C)"
+        ],
+        correct: 2,
+        explanation: "يحتوي الـ RNA على اليوراسيل (U) بدلاً من التايمين (T) الموجود في الـ DNA."
+    },
+    {
+        id: 59,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما هو الهرمون الذي تفرزه خلايا بيتا في جزر لانغرهانس بالبنكرياس لخفض نسبة السكر في الدم؟",
+        options: [
+            "الغلوكاغون",
+            "الأنسولين",
+            "الأدرينالين",
+            "التيروكسين"
+        ],
+        correct: 1,
+        explanation: "هرمون الأنسولين يخفض مستوى الغلوكوز في الدم عبر تسهيل دخوله إلى الخلايا وتخزينه على شكل غليكوجين."
+    },
+    {
+        id: 60,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "ما اسم العضية الخلوية المسؤولة عن إنتاج الطاقة (ATP) عبر عملية التنفس الخلوي؟",
+        options: [
+            "الجسيمات الكوندرية (الميتوكوندريا)",
+            "الريبوزومات",
+            "جهاز غولجي",
+            "الجسيم الحال"
+        ],
+        correct: 0,
+        explanation: "الميتوكوندريا هي مصانع الطاقة في الخلية حقيقية النواة حيث تتم أكسدة المغذيات لإنتاج جزيئات ATP."
+    },
+    {
+        id: 61,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "في المشبك العصبي الكيميائي، ما الدور الأساسي لشوارد الكالسيوم (Ca²⁺) عند وصول السيالة إلى الزر الانتهائي؟",
+        options: [
+            "تحطيم النواقل العصبية في الفالق المشبكي",
+            "تحفيز التحام الحويصلات المشبكية بالغشاء قبل المشبكي وتحرير الناقل العصبي",
+            "إغلاق قنوات الصوديوم في الخلية بعد المشبكية",
+            "إنتاج غمد النخاعين"
+        ],
+        correct: 1,
+        explanation: "دخول شوارد الكالسيوم إلى الزر الانتهائي يؤدي إلى هجرة الحويصلات المشبكية والتحامها بالغشاء لتحرير الناقل العصبي (مثل الأستيل كولين)."
+    },
+    {
+        id: 62,
+        subject: "العلوم الطبيعية",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "كم يبلغ عدد الصبغيات (الكروموسومات) في الخلية الجسمية الطبيعية للإنسان؟",
+        options: [
+            "23 صبغياً",
+            "46 صبغياً",
+            "44 صبغياً",
+            "48 صبغياً"
+        ],
+        correct: 1,
+        explanation: "تحتوي الخلية الجسمية للإنسان على 46 صبغياً (23 شفعاً)، بينما تحتوي الأعراس (النطاف والبويضات) على 23 صبغياً فقط."
+    },
+
+    // ========================================================================
+    // سادساً: الفلسفة والمنطق والمهارات الفكرية (8 أسئلة)
+    // ========================================================================
+    {
+        id: 63,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "في المنطق الصوري، ما نوع الاستدلال الذي ينتقل فيه العقل من قضايا عامة (كلية) إلى نتيجة خاصة (جزئية)؟",
+        options: [
+            "الاستقراء",
+            "الاستنباط (القياس)",
+            "التمثيل",
+            "الحدس الحسي"
+        ],
+        correct: 1,
+        explanation: "الاستنباط هو حركة الفكر من العام إلى الخاص (مثل القياس الأرسطي)، أما الاستقراء فينتقل من الجزئيات إلى القانون العام."
+    },
+    {
+        id: 64,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "تُعدّ عبارة: «كل المعادن تتمدد بالحرارة، والحديد معدن، إذن الحديد يتمدد بالحرارة» مثالاً على:",
+        options: [
+            "قياس منطقي صحيح",
+            "مغالطة منطقية",
+            "استقراء ناقص",
+            "حكم قيمي جمالي"
+        ],
+        correct: 0,
+        explanation: "هذا قياس حملي صحيح يتألف من مقدمة كبرى (كل المعادن تتمدد)، ومقدمة صغرى (الحديد معدن)، ونتيجة لازمة عنهما بالضرورة."
+    },
+    {
+        id: 65,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "أي مذهب فلسفي يرى أن العقل وحده هو المصدر الأول والأساسي للمعرفة اليقينية قبل التجربة الحسية؟",
+        options: [
+            "المذهب التجريبي (جون لوك)",
+            "المذهب العقلاني (ديكارت)",
+            "المذهب البراغماتي",
+            "المذهب الوجودي"
+        ],
+        correct: 1,
+        explanation: "العقلانية (Rationalism) بقيادة رينيه ديكارت تؤكد وجود أفكار فطرية في العقل وأن العقل هو معيار الحقيقة."
+    },
+    {
+        id: 66,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "ما هو القانون المنطقي الأساسي الذي ينص على أن «الشيء هو نفسه ولا يمكن أن يكون شيئاً آخر في آن واحد» (أ هو أ)؟",
+        options: [
+            "مبدأ الثالث المرفوع",
+            "مبدأ الهوية (الذاتية)",
+            "مبدأ السبب الكافي",
+            "مبدأ التناقض"
+        ],
+        correct: 1,
+        explanation: "مبدأ الهوية (A is A) هو حجر الأساس في التفكير المنطقي السليم ويضمن ثبات المعاني أثناء الحوار والاستدلال."
+    },
+    {
+        id: 67,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "في فلسفة العلوم، ما هي الخطوة الأولى التي يبدأ بها المنهج التجريبي التقليدي لدراسة الظواهر الطبيعية؟",
+        options: [
+            "صياغة القانون العلمي",
+            "الملاحظة العلمية وطرح الإشكالية",
+            "تعميم النتائج",
+            "التطبيق التكنولوجي"
+        ],
+        correct: 1,
+        explanation: "يتدرج المنهج التجريبي من الملاحظة الدقيقة للظاهرة، ثم وضع الفرضية، فالتجربة للتحقق منها، وأخيراً الوصول إلى القانون."
+    },
+    {
+        id: 68,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "يرى الفيلسوف الألماني إيمانويل كانط أن الفعل الأخلاقي الحقيقي هو الذي يصدر عن:",
+        options: [
+            "الرغبة في الحصول على مكافأة مادية",
+            "الخوف من العقاب الاجتماعي",
+            "الواجب الأخلاقي لذاته واحترام القانون العقلي",
+            "المنفعة الشخصية المباشرة"
+        ],
+        correct: 2,
+        explanation: "تُعرف أخلاق كانط بأخلاق الواجب (Deontology)، حيث القيمة الأخلاقية تكمن في النية الصالحة وأداء الواجب احتراماً للقانون الأخلاقي."
+    },
+    {
+        id: 69,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "متقدم",
+        question: "ما المقصود بمغالطة «الشخصنة» (Ad Hominem) في الحوار والنقاش الفكري؟",
+        options: [
+            "مهاجمة شخص المحاور وسمعته بدلاً من تفنيد حجته وأفكاره",
+            "الاستشهاد برأي الخبراء المختصين",
+            "تقديم أدلة إحصائية دقيقة",
+            "الاعتراف بالخطأ عند ظهور الدليل"
+        ],
+        correct: 0,
+        explanation: "مغالطة الشخصنة هي انحراف منطقي يترك فيه المحاور الفكرة المطروحة ويهاجم صاحبها شخصياً لإسقاط مصداقيته."
+    },
+    {
+        id: 70,
+        subject: "الفلسفة والمنطق",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "ما هي الفضيلة في فلسفة أرسطو الأخلاقية؟",
+        options: [
+            "التطرف في السلوك",
+            "الوسط الذهبي العادل بين رذيلتين (الإفراط والتفريط)",
+            "العزلة التامة عن المجتمع",
+            "إنكار العقل"
+        ],
+        correct: 1,
+        explanation: "عرّف أرسطو الفضيلة بأنها وسط عدل بين طرفين كلاهما رذيلة؛ فالشجاعة مثلاً وسط بين الجبن (تفريط) والتهور (إفراط)."
+    }
+];
+
+/**
+ * ============================================================================
+ * نصائح التأسيس الأكاديمي المخصصة لكل مادة (لمن يعود للدراسة بعد انقطاع)
+ * ============================================================================
+ */
+const SUBJECT_RECOMMENDATIONS = {
+    "الرياضيات": {
+        high: "أداؤك ممتاز في الرياضيات! أساسك المتين في الجبر والتحليل يؤهلك للبدء مباشرة بمنهاج البكالوريا وحل نماذج الدورات السابقة.",
+        medium: "مستواك جيد، لكنك تحتاج إلى أسبوعين لمراجعة قواعد الاشتقاق، النهايات، وحل المعادلات والمتراجحات قبل التعمق في العقدية والتكامل.",
+        low: "ننصحك بشدة بالبدء بدورة تأسيسية مركزة (3-4 أسابيع) في أساسيات الجبر، التحليل، الدوال المألوفة، وقواعد الاشتقاق لتعويض فترة الانقطاع."
+    },
+    "الفيزياء والكيمياء": {
+        high: "استيعابك للمفاهيم الفيزيائية والكيميائية رائع. ركز الآن على القوانين التحليلية وحل المسائل المركبة في النواسات والكهرباء والكيمياء العضوية.",
+        medium: "لديك قاعدة جيدة، يُنصح بمراجعة التحويلات بين الواحدات، قوانين نيوتن، ومفاهيم التركيز المولي والـ pH لتثبيت الأساسيات.",
+        low: "تحتاج إلى بناء جسر تأسيسي يبدأ بمفاهيم الحركة والقوى، قوانين الكهرباء البسيطة، ومبادئ الحساب الكيميائي والزمر العضوية."
+    },
+    "اللغة العربية": {
+        high: "تمتلك حساً لغوياً وإعرابياً متميزاً. يمكنك التوجه مباشرة لدراسة قصائد المنهاج وتحليل النصوص الأدبية والتدرب على كتابة الموضوع الأدبي.",
+        medium: "أداؤك مقبول، لكن يُفضل مراجعة قواعد الإعراب الأساسية (المرفوعات والمنصوبات)، المشتقات، والصور البيانية لتجنب فقدان العلامات السهلة.",
+        low: "ابدأ بمراجعة شاملة لقواعد النحو والصرف الأساسية (الجملة الاسمية والفعلية، الإعراب التقديري والظاهري، والإملاء) كخطوة أولى."
+    },
+    "اللغة الإنجليزية": {
+        high: "مستواك في اللغة الإنجليزية قوي جداً! ركز على حفظ مفردات كتاب البكالوريا والتدرب على أسئلة الفهم الكتابي وكتابة المواضيع.",
+        medium: "قاعدتك اللغوية جيدة، يُنصح بمراجعة جدول الأزمنة (Tenses)، صيغ المبني للمجهول (Passive)، والجمل الشرطية (Conditionals).",
+        low: "خصص 30 دقيقة يومياً لمراجعة الأزمنة الأساسية وبناء حصيلة من المفردات الشائعة قبل الدخول في نصوص منهاج البكالوريا."
+    },
+    "العلوم الطبيعية": {
+        high: "ذاكرتك العلمية واستيعابك لمفاهيم الأحياء ممتاز. ستجد متعة وسهولة كبيرة في دراسة وحدات العصبية والهرمونات والوراثة.",
+        medium: "مستوى جيد؛ راجع بنية الخلية، مبادئ الوراثة المندلية، ووظائف الأعضاء الرئيسية لتسهيل حفظ مصطلحات البكالوريا.",
+        low: "تحتاج إلى قراءة تمهيدية مبسطة حول بنية الجهاز العصبي، الغدد الصم، والأسس الوراثية (DNA/RNA) لبناء خريطة ذهنية واضحة."
+    },
+    "الفلسفة والمنطق": {
+        high: "تمتلك تفكيراً منطقياً وتحليلياً ناضجاً يناسب تماماً متطلبات مادة الفلسفة والمنطق في البكالوريا.",
+        medium: "أداؤك جيد؛ تدرب على فهم المصطلحات الفلسفية والربط بين النظريات وتحليل النصوص الفلسفية بأسلوب منهجي.",
+        low: "ابدأ بقراءة ملخصات مبسطة في مبادئ المنطق الصوري ونظرية المعرفة لتعتاد على أسلوب الصياغة الفلسفية."
+    }
+};
+
+/**
+ * ============================================================================
+ * بنك الأسئلة الشامل للمنهاج السوري الأصلي المطور 2026 (80 سؤالاً)
+ * مطابق لمفردات كتب الثالث الثانوي في الجمهورية العربية السورية (علمي / أدبي)
+ * ============================================================================
+ */
+const QUESTION_BANK = [
+    // ========================================================================
+    // 1. الرياضيات — المنهاج السوري للثالث الثانوي العلمي (12 سؤالاً)
+    // ========================================================================
+    {
+        id: 1,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "[التحليل الرياضي - النهايات] ما قيمة النهاية: lim (x → 0) [ sin(3x) / (2x) ] ؟",
+        options: [
+            "3 / 2",
+            "2 / 3",
+            "0",
+            "1"
+        ],
+        correct: 0,
+        explanation: "من النهايات الشهيرة في كتاب التحليل السوري: lim (x → 0) [sin(ax) / (bx)] = a / b. وبالتعويض نحصل على 3 / 2."
+    },
+    {
+        id: 2,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الاشتقاق وتطبيقاته] ليكن التابع f(x) = x · eˣ معرّفاً واشتقاقياً على R. ما هو مشتقه f'(x)؟",
+        options: [
+            "eˣ",
+            "eˣ (x + 1)",
+            "x · eˣ⁻¹",
+            "eˣ (x - 1)"
+        ],
+        correct: 1,
+        explanation: "نطبق قاعدة مشتق جداء تابعين (u·v)' = u'v + uv': مشتق x هو 1 ومشتق eˣ هو eˣ، فيكون f'(x) = 1·eˣ + x·eˣ = eˣ(x + 1)."
+    },
+    {
+        id: 3,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التابع اللوغاريتمي] ما هي مجموعة تعريف التابع f(x) = ln(x² - 9) في R؟",
+        options: [
+            "] -3 , 3 [",
+            "] -∞ , -3 [ ∪ ] 3 , +∞ [",
+            "[ 3 , +∞ [",
+            "R \\ { -3 , 3 }"
+        ],
+        correct: 1,
+        explanation: "يُشترط لتعريف التابع اللوغاريتمي أن يكون ما داخل اللوغاريتم موجباً تماماً: x² - 9 > 0 ⟹ (x - 3)(x + 3) > 0، وهذا يتحقق خارج المجال بين الجذرين أي ]-∞, -3[ ∪ ]3, +∞[."
+    },
+    {
+        id: 4,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[المتتاليات العددية] متتالية هندسية (Uₙ) حدودها موجبة، حدها الأول U₀ = 2 وأساسها q = 3. ما قيمة الحد الرابع U₃؟",
+        options: [
+            "18",
+            "54",
+            "11",
+            "24"
+        ],
+        correct: 1,
+        explanation: "الحد العام للمتتالية الهندسية هو Uₙ = U₀ · qⁿ. بالتعويض عن n = 3: U₃ = 2 × 3³ = 2 × 27 = 54."
+    },
+    {
+        id: 5,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[التابع الأسي] ما قيمة النهاية الشهيرة: lim (x → +∞) [ eˣ / x³ ] ؟",
+        options: [
+            "0",
+            "1",
+            "+∞",
+            "3"
+        ],
+        correct: 2,
+        explanation: "بحسب مبرهنة التزايد المقارن في المنهاج السوري: التابع الأسي eˣ يتزايد أسرع من أي قوة صحيحة موجبة xⁿ عند +∞، لذا lim (eˣ / xⁿ) = +∞."
+    },
+    {
+        id: 6,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التكامل وحساب المساحات] ما قيمة التكامل المحدود I = ∫ من 1 إلى e للدالة (1 / x) dx ؟",
+        options: [
+            "0",
+            "1",
+            "e",
+            "e - 1"
+        ],
+        correct: 1,
+        explanation: "الدالة الأصلية لـ (1/x) على المجال ]0, +∞[ هي ln(x). ومنه I = ln(e) - ln(1) = 1 - 0 = 1."
+    },
+    {
+        id: 7,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الأعداد العقدية] ما الشكل المثلثي والجبري للعدد العقدي z = e^(i·π/2) ؟",
+        options: [
+            "1",
+            "-1",
+            "i",
+            "-i"
+        ],
+        correct: 2,
+        explanation: "حسب صيغة أويلر: e^(iθ) = cos(θ) + i·sin(θ). عند θ = π/2 يكون cos(π/2) + i·sin(π/2) = 0 + i(1) = i."
+    },
+    {
+        id: 8,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[الأعداد العقدية - التحويلات] في المستوي العقدي، العلاقة z' - ω = e^(i·π/3)(z - ω) تمثل تحويلاً هندسياً هو:",
+        options: [
+            "انسحاب شعاعه ω",
+            "تحاكٍ مركزه ω ونسبته 3",
+            "دوران مركزه ω وزاويته π/3",
+            "تناظر محوري"
+        ],
+        correct: 2,
+        explanation: "الصيغة العقدية للدوران الذي مركزه النقطة ذات العدد العقدي ω وزاويته θ هي: z' - ω = e^(iθ)(z - ω)."
+    },
+    {
+        id: 9,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الهندسة التحليلية في الفراغ] ما معادلة المستوي المار بالنقطة A(1, 2, -1) ويقبل الشعاع n(2, -3, 4) ناظماً له؟",
+        options: [
+            "2x - 3y + 4z + 8 = 0",
+            "2x - 3y + 4z - 8 = 0",
+            "x + 2y - z + 2 = 0",
+            "2x + 3y + 4z = 0"
+        ],
+        correct: 0,
+        explanation: "معادلة المستوي: a(x - x₀) + b(y - y₀) + c(z - z₀) = 0 ⟹ 2(x - 1) - 3(y - 2) + 4(z + 1) = 0 ⟹ 2x - 2 - 3y + 6 + 4z + 4 = 0 ⟹ 2x - 3y + 4z + 8 = 0."
+    },
+    {
+        id: 10,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "[المعادلات المثلثية] ما هو الحل العام للمعادلة cos(x) = 1 في R؟",
+        options: [
+            "x = π + 2kπ",
+            "x = 2kπ (حيث k ∈ Z)",
+            "x = π/2 + kπ",
+            "x = kπ"
+        ],
+        correct: 1,
+        explanation: "تكون قيمة جيب التمام مساوية للواحد (cos x = 1) عند الزاوية 0 ومضاعفات الدورة الكاملة 2kπ."
+    },
+    {
+        id: 11,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التحليل التوافقي والاحتمالات] ما قيمة التوافيق C(5, 2) أي (5 فوق 2)؟",
+        options: [
+            "20",
+            "10",
+            "25",
+            "7"
+        ],
+        correct: 1,
+        explanation: "قانون التوافيق: C(n, r) = n! / [r!(n - r)!] = 5! / (2! · 3!) = (5 × 4) / (2 × 1) = 10."
+    },
+    {
+        id: 12,
+        subject: "الرياضيات",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[المعادلات التفاضلية] ما هو الحل العام للمعادلة التفاضلية البسيطة: y' - 3y = 0 ؟",
+        options: [
+            "y = C · e^(-3x)",
+            "y = C · e^(3x) (حيث C ∈ R)",
+            "y = 3x + C",
+            "y = C · cos(3x)"
+        ],
+        correct: 1,
+        explanation: "في كتاب التحليل السوري، المعادلة التفاضلية من الشكل y' = ay حلها العام هو y = C · e^(ax). هنا a = 3 فالحل y = C · e^(3x)."
+    },
+
+    // ========================================================================
+    // 2. الفيزياء — المنهاج السوري للثالث الثانوي العلمي (10 أسئلة)
+    // ========================================================================
+    {
+        id: 13,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[النواس المرن] في الحركة التوافقية البسيطة لنواس مرن غير متخامد، يكون التسارع a متناسباً مع المطال x بالعلاقة:",
+        options: [
+            "a = +ω₀² · x",
+            "a = -ω₀² · x",
+            "a = -ω₀ · x²",
+            "a = 0 دائماً"
+        ],
+        correct: 1,
+        explanation: "المعادلة التفاضلية للنواس المرن هي x'' + ω₀²x = 0، وبما أن التسارع a = x'' فإن a = -ω₀²x (التسارع يعاكس المطال بالإشارة ويتناسب طرداً معه)."
+    },
+    {
+        id: 14,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[نواس الفتل] يُعطى الدور الخاص لنواس فتل غير متخامد بالعلاقة T₀ = 2π √(I_Δ / k). ماذا يمثل الرمز I_Δ؟",
+        options: [
+            "ثابت فتل السلك",
+            "عزم عطالة الجملة بالنسبة لمحور الدوران",
+            "سعة الزاوية العظمى",
+            "شدة التيار الكهربائي"
+        ],
+        correct: 1,
+        explanation: "في نواس الفتل، I_Δ هو عزم عطالة الجسم المعلق حول محور السلك (يقاس بـ kg·m²)، و k هو ثابت فتل السلك (يقاس بـ m·N·rad⁻¹)."
+    },
+    {
+        id: 15,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[النواس الثقلي] يتوقف الدور الخاص لنواس ثقلي بسيط في حالة السعات الزاوية الصغيرة على:",
+        options: [
+            "كتلة الكرة المعلقة فقط",
+            "طول الخيط (L) وتسارع الجاذبية الأرضية (g)",
+            "سعة الاهتزاز الزاوية",
+            "نوع مادة الكرة"
+        ],
+        correct: 1,
+        explanation: "دور النواس الثقلي البسيط للسعات الصغيرة T₀ = 2π √(L / g)، فهو مستقل عن الكتلة وعن السعة الزاوية ويتوقف على طول الخيط وتسارع الجاذبية."
+    },
+    {
+        id: 16,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[ميكانيك السوائل] تنص معادلة الاستمرارية في جريان سائل مثالي مستقر داخل أنبوب مختلف المقطع على أن:",
+        options: [
+            "S₁ · v₁ = S₂ · v₂ (معدل التدفق الحجمي ثابت)",
+            "S₁ / v₁ = S₂ / v₂",
+            "الضغط يزداد كلما زادت سرعة السائل",
+            "السرعة تبقى ثابتة مهما تغير مقطع الأنبوب"
+        ],
+        correct: 0,
+        explanation: "معادلة الاستمرارية في السوائل غير القابلة للانضغاط: S₁·v₁ = S₂·v₂، أي تزداد سرعة السائل عند تضيق المقطع."
+    },
+    {
+        id: 17,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[المغناطيسية - قوة لابلاس] يخضع سلك مستقيم طوله L يمر فيه تيار I وموضوع عمودياً داخل حقل مغناطيسي منتظم B لقوة كهرطيسية شدتها:",
+        options: [
+            "F = I · L · B",
+            "F = I · B / L",
+            "F = 0",
+            "F = q · v · B"
+        ],
+        correct: 0,
+        explanation: "شدة قوة لابلاس F = I·L·B·sin(θ). وبما أن السلك عمودي على خطوط الحقل (θ = 90° فإن sin 90° = 1) فتكون F = I·L·B."
+    },
+    {
+        id: 18,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التحريض الكهرطيسي] تتولد قوة محركة كهربائية متحرضة (ε) في دارة مغلقة عندما:",
+        options: [
+            "يبقى التدفق المغناطيسي الذي يجتاز الدارة ثابتاً",
+            "يتغير التدفق المغناطيسي (Φ) الذي يجتاز الدارة خلال الزمن",
+            "تكون الدارة مفتوحة ومعزولة عن أي حقل",
+            "تُصنع الدارة من مادة عازلة"
+        ],
+        correct: 1,
+        explanation: "حسب قانون فاراداي: ε = -dΦ / dt، لا يتولد تيار متحرض إلا بحدوث تغير في التدفق المغناطيسي الذي يجتاز الدارة."
+    },
+    {
+        id: 19,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[التيار المتناوب الجيبي] في دارة RLC على التسلسل، تحدث حالة «التجاوب الكهربائي» عندما تتساوى:",
+        options: [
+            "المقاومة الأومية R مع ذاتية الوشيعة L",
+            "ردّية الوشيعة (X_L = ωL) مع اتساعية المكثفة (X_C = 1/ωC)",
+            "الشدة المنتجة مع التوتر الأعظمي",
+            "تردد التيار مع الصفر"
+        ],
+        correct: 1,
+        explanation: "عند التجاوب الكهربائي يكون X_L = X_C، فتصبح الممانعة الكلية للدارة أصغرية وتساوي المقاومة الأومية فقط (Z = R) وتبلغ الشدة المنتجة قيمتها العظمى."
+    },
+    {
+        id: 20,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التيار المتناوب - عامل الاستطاعة] في دارة تيار متناوب جيبي، عامل الاستطاعة (cos φ) لدارة تحوي مقاومة أومية صرفة فقط يساوي:",
+        options: [
+            "0",
+            "0.5",
+            "1",
+            "-1"
+        ],
+        correct: 2,
+        explanation: "في المقاومة الأومية الصرفة يكون التوتر والتيار على توافق بالطور (φ = 0)، ومنه عامل الاستطاعة cos(0) = 1."
+    },
+    {
+        id: 21,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[الإلكترونيات والأمواج] في أنبوب الأشعة المهبطية (راسم الاهتزاز)، يتم تسريع الإلكترونات المنتزعة من المهبط بواسطة:",
+        options: [
+            "حقل مغناطيسي متناوب",
+            "حقل كهربائي ناتج عن فرق كمون عالٍ بين المهبط والمصعد",
+            "موجات فوق صوتية",
+            "الجاذبية الأرضية"
+        ],
+        correct: 1,
+        explanation: "تُسرّع الإلكترونات بفعل القوة الكهربائية (F = e·E) الناتجة عن تطبيق فرق كمون موجب مرتفع على المصعد بالنسبة للمهبط."
+    },
+    {
+        id: 22,
+        subject: "الفيزياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "[الأمواج المستقرة] المسافة بين عقدتين متتاليتين أو بطنين متتاليين في موجة مستقرة عرضية تساوي:",
+        options: [
+            "طول الموجة الكامل λ",
+            "نصف طول الموجة (λ / 2)",
+            "ربع طول الموجة (λ / 4)",
+            "ضعف طول الموجة (2λ)"
+        ],
+        correct: 1,
+        explanation: "في الأمواج المستقرة العرضية والطولية، البعد بين عقدتين متتاليتين يساوي نصف طول الموجة (λ / 2)."
+    },
+
+    // ========================================================================
+    // 3. الكيمياء — المنهاج السوري للثالث الثانوي العلمي (10 أسئلة)
+    // ========================================================================
+    {
+        id: 23,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "[الكيمياء النووية] عند انبعاث جسيم ألفا (⁴₂He) من نواة مشعة ᴬ_Z X، فإن العدد الذري (Z) والعدد الكتلي (A) للنواة الوليدة يصبحان:",
+        options: [
+            "Z - 2 و A - 4",
+            "Z + 1 و A",
+            "Z - 1 و A",
+            "Z + 2 و A + 4"
+        ],
+        correct: 0,
+        explanation: "وفق قانوني انحفاظ العدد الكتلي والعدد الذري لصودي: خروج دقيقة ألفا (⁴₂He) يُنقص العدد الذري بمقدار 2 والعدد الكتلي بمقدار 4."
+    },
+    {
+        id: 24,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الكيمياء النووية - عمر النصف] عينة مشعة كتلتها الابتدائية 80 g وعمر النصف لها 10 أيام. كم يتبقى من كتلتها بعد مرور 30 يوماً؟",
+        options: [
+            "40 g",
+            "20 g",
+            "10 g",
+            "5 g"
+        ],
+        correct: 2,
+        explanation: "عدد أدوار عمر النصف n = t / t₁/₂ = 30 / 10 = 3 أدوار. الكتلة المتبقية m = m₀ / 2ⁿ = 80 / 2³ = 80 / 8 = 10 g."
+    },
+    {
+        id: 25,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الغازات] ينص قانون بويل - ماريوت للغازات المثالية عند ثبات درجة الحرارة على أن:",
+        options: [
+            "حجم الغاز يتناسب عكساً مع ضغطه (P₁·V₁ = P₂·V₂)",
+            "حجم الغاز يتناسب طرداً مع ضغطه",
+            "الضغط لا يتأثر بتغير الحجم",
+            "عدد المولات يتغير تلقائياً"
+        ],
+        correct: 0,
+        explanation: "عند ثبات درجة الحرارة وكمية الغاز، يتناسب الضغط عكساً مع الحجم: P·V = ثابت."
+    },
+    {
+        id: 26,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[سرعة التفاعل الكيميائي] في التفاعل الأولي: 2A + B → C، تُعطى عبارة سرعة التفاعل اللحظية بالعلاقة:",
+        options: [
+            "v = k · [A] · [B]",
+            "v = k · [A]² · [B]",
+            "v = k · [C]",
+            "v = k · ([A] + [B])"
+        ],
+        correct: 1,
+        explanation: "في التفاعل الأولي تكون رتب التفاعل مساوية للأمثال التفاعلية للمواد المتفاعلة، لذا v = k·[A]²·[B]¹."
+    },
+    {
+        id: 27,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التوازن الكيميائي] إذا كانت قيمة ثابت التوازن بدلالة التراكيز (Kc) لتفاعل عكوس كبيرة جداً (Kc ≫ 1)، فهذا يدل على أن:",
+        options: [
+            "التفاعل المباشر هو الراجح وتراكيز النواتج أكبر بكثير من المتفاعلات",
+            "التفاعل العكسي هو الراجح ولا تتشكل نواتج تقريباً",
+            "التفاعل متوقف تماماً",
+            "درجة الحرارة تساوي الصفر المطلق"
+        ],
+        correct: 0,
+        explanation: "بما أن Kc = [النواتج] / [المتفاعلات]، فإن القيمة الكبيرة لـ Kc تعني أن البسط (النواتج) أكبر بكثير من المقام، أي التفاعل المباشر راجح."
+    },
+    {
+        id: 28,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الحموض والأسس] حسب نظرية برونشتد - لوري، يُعرّف «الأساس» (القاعدة) بأنه كل فرد كيميائي:",
+        options: [
+            "قادر على منح بروتون (H⁺) أو أكثر",
+            "قادر على استقبال بروتون (H⁺) أو أكثر",
+            "يحتوي على ذرة أكسجين حتماً",
+            "يُطلق غاز الهيدروجين في الماء"
+        ],
+        correct: 1,
+        explanation: "حسب برونشتد - لوري: الحمض مانح للبروتون (H⁺)، والأساس مستقبل للبروتون (H⁺)."
+    },
+    {
+        id: 29,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[المعايرة الحجمية] عند معايرة حمض كلور الماء (HCl) بمحلول هيدروكسيد الصوديوم (NaOH)، تكون قيمة الـ pH عند نقطة التكافؤ مساوية لـ (عند 25°C):",
+        options: [
+            "pH < 7 (وسط حمضي)",
+            "pH = 7 (وسط معتدل)",
+            "pH > 7 (وسط أساسي)",
+            "pH = 0"
+        ],
+        correct: 1,
+        explanation: "معايرة حمض قوي (HCl) بأساس قوي (NaOH) تعطي ملحاً معتدلاً (NaCl) وماء، لذا يكون المحلول معتدلاً عند نقطة التكافؤ (pH = 7)."
+    },
+    {
+        id: 30,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الكيمياء العضوية - الأغوال] الأكسدة المعتدلة لغول أولي (R-CH₂-OH) بوجود مؤكسد مناسب تعطي في المرحلة الأولى:",
+        options: [
+            "كيتوناً",
+            "ألدهيداً (R-CHO)",
+            "ألكاناً",
+            "أميناً أولياً"
+        ],
+        correct: 1,
+        explanation: "أكسدة الغول الأولي تعطي ألدهيداً (ثم حمضاً كربوكسيلياً باستمرار الأكسدة)، بينما أكسدة الغول الثانوي تعطي كيتوناً."
+    },
+    {
+        id: 31,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الكيمياء العضوية - الكشف] أي كاشف يُستخدم للتمييز مخبرياً بين الألدهيد والكيتون بتشكيل مرآة فضية؟",
+        options: [
+            "كاشف تولن (نترات الفضة النشادرية)",
+            "ماء البروم الأحمر",
+            "محلول كلوريد الصوديوم",
+            "ورق عباد الشمس"
+        ],
+        correct: 0,
+        explanation: "تتأكسد الألدهيدات بكاشف تولن مكونة راسباً من الفضة المعدنية (المرآة الفضية)، بينما لا تتفاعل الكيتونات معه."
+    },
+    {
+        id: 32,
+        subject: "الكيمياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "[الاملاح قليلة الذوبان] في محلول مشبع لملح قليل الذوبان، يترسب الملح إذا كان الجداء الأيوني (Q) بالنسبة لثابت جداء الذوبان (Ksp):",
+        options: [
+            "Q < Ksp",
+            "Q = Ksp",
+            "Q > Ksp",
+            "Q = 0"
+        ],
+        correct: 2,
+        explanation: "عندما يتجاوز الجداء الأيوني للتراكيز قيمة ثابت جداء الذوبان (Q > Ksp) يصبح المحلول فوق مشبع ويبدأ الترسيب."
+    },
+
+    // ========================================================================
+    // 4. علم الأحياء (العلوم الطبيعية) — المنهاج السوري العلمي (8 أسئلة)
+    // ========================================================================
+    {
+        id: 33,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الجهاز العصبي] ما اسم المادة الدهنية البيضاء التي تغلف بعض الألياف العصبية وتزيد من سرعة نقل السيالة العصبية؟",
+        options: [
+            "غمد شوان",
+            "غمد النخاعين (المايلين)",
+            "السائل الدماغي الشوكي",
+            "المادة الرمادية"
+        ],
+        correct: 1,
+        explanation: "غمد النخاعين ذو طبيعة دهنية فوسفورية ويعمل كعازل كهربائي يجعل النقل قفزياً بين اختناقات رانفييه فيضاعف سرعة السيالة."
+    },
+    {
+        id: 34,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[كمون العمل] يعود زوال الاستقطاب في غشاء الليف العصبي عند تنبيهه بشكل فعال إلى:",
+        options: [
+            "خروج شوارد البوتاسيوم (K⁺) بكثرة",
+            "الدخول السريع لشوارد الصوديوم (Na⁺) إلى داخل الليف",
+            "توقف مضخة الصوديوم والبوتاسيوم نهائياً",
+            "دخول شوارد الكلور السالبة"
+        ],
+        correct: 1,
+        explanation: "فتح قنوات الصوديوم المبوبة فولطياً يسمح بتدفق شوارد Na⁺ الموجبة إلى الداخل فينعكس الاستقطاب من -70 mV إلى +30 mV."
+    },
+    {
+        id: 35,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[المستقبلات الحسية - العين] ما اسم الطبقة الداخلية للعين التي تحتوي على العصي والمخاريط المسؤولة عن استقبال الضوء؟",
+        options: [
+            "الصلبة",
+            "المشيمية",
+            "الشبكية",
+            "القرنية الشفافة"
+        ],
+        correct: 2,
+        explanation: "الشبكية هي الطبقة الحساسة للضوء في العين وتحوي الخلايا البصرية (العصي للرؤية الليلية والمخاريط لرؤية الألوان)."
+    },
+    {
+        id: 36,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[التنسيق الهرموني] تُسمى الغدة النخامية «سيدة الغدد الصم» لأنها تفرز حاثات تنظم عمل معظم الغدد الأخرى، وتخضع بدورها لإشراف:",
+        options: [
+            "الوطاء (تحت المهاد)",
+            "المخيخ",
+            "الغدة الدرقية",
+            "البنكرياس"
+        ],
+        correct: 0,
+        explanation: "يرتبط الوطاء (Hypothalamus) بالغدة النخامية عصبياً ودموياً ويتحكم بإفرازاتها عبر عوامل مطلقة ومثبطة."
+    },
+    {
+        id: 37,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[التكاثر عند الإنسان] أين تحدث عملية الإلقاح (اتحاد النطفة بالبويضة) بشكل طبيعي عند أنثى الإنسان؟",
+        options: [
+            "في جوف الرحم",
+            "في الثلث العلوي من القناة الناقلة للبيوض (بوق فالوب)",
+            "في المبيض مباشرة",
+            "في المهبل"
+        ],
+        correct: 1,
+        explanation: "يتم الإلقاح في الثلث العلوي من القناة الناقلة للبيوض، ثم تهاجر البيضة الملقحة وتنقسم لتعشش في بطانة الرحم."
+    },
+    {
+        id: 38,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متوسط",
+        question: "[الوراثة المندلية] عند تزاوج فردين متخالفي اللواقح لصفة تخضع للرجحان التام (Aa × Aa)، ما النسبة الظاهرية للأبناء؟",
+        options: [
+            "1 راجح : 1 متنحٍ",
+            "3 راجح : 1 متنحٍ",
+            "100% راجح",
+            "2 راجح : 2 متنحٍ"
+        ],
+        correct: 1,
+        explanation: "ينتج عن تهجين هجينين (Aa × Aa): 25% AA (راجح نقي) + 50% Aa (راجح هجين) + 25% aa (متنحٍ)، أي 75% (3) راجح إلى 25% (1) متنحٍ."
+    },
+    {
+        id: 39,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "متقدم",
+        question: "[الوراثة عند الإنسان] يُعدّ مرض الناعور (عدم تخثر الدم) ومرض عمى الألوان في الإنسان من الصفات:",
+        options: [
+            "المرتبطة بالجنس (المحمولة على الصبغي الجنسي X)",
+            "المحمولة على الصبغي Y فقط",
+            "الجسمية الراجحة",
+            "المكتسبة من البيئة فقط"
+        ],
+        correct: 0,
+        explanation: "تُحمل مورثات الناعور وعمى الألوان على الصبغي الجنسي X (بشكل متنحٍ)، لذلك يظهر المرض عند الذكور بنسبة أعلى من الإناث."
+    },
+    {
+        id: 40,
+        subject: "علم الأحياء",
+        tracks: ["all", "scientific"],
+        difficulty: "تأسيسي",
+        question: "[البيولوجيا الجزيئية] تُسمى عملية نسخ المعلومات الوراثية من جزيء DNA إلى جزيء mRNA داخل النواة بـ:",
+        options: [
+            "الترجمة",
+            "الانتساخ",
+            "التضاعف الذاتي",
+            "الطفرة الكروموسومية"
+        ],
+        correct: 1,
+        explanation: "الانتساخ (Transcription) يتم في النواة لإنتاج الرنا المرسال (mRNA)، ثم يخرج إلى الهيولى لتتم عملية الترجمة في الريبوزومات."
+    },
+
+    // ========================================================================
+    // 5. اللغة العربية — المنهاج السوري المطور للثالث الثانوي (10 أسئلة)
+    // ========================================================================
+    {
+        id: 41,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[الأدب الحديث - منهاج البكالوريا] قائل قصيدة «الجسر» المقررة في كتاب اللغة العربية للثالث الثانوي هو الشاعر:",
+        options: [
+            "محمود درويش",
+            "نزار قباني",
+            "بدر شاكر السياب",
+            "أدونيس"
+        ],
+        correct: 0,
+        explanation: "قصيدة «الجسر» للشاعر الفلسطيني محمود درويش وهي من النصوص الأساسية في وحدة الأدب الوطني والقومي بالمنهاج السوري."
+    },
+    {
+        id: 42,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[الأدب الاجتماعي - منهاج البكالوريا] مطلع قصيدة جميل صدقي الزهاوي المقررة في المنهاج السوري هو:",
+        options: [
+            "حتّامَ تغفلُ والخطوبُ توالي",
+            "أخي جاوزَ الظالمونَ المدى",
+            "سكتُّ فغرَّ أعدائي السكوتُ",
+            "قف بالمعرة وامسح خدّها التربا"
+        ],
+        correct: 0,
+        explanation: "قصيدة «حتام تغفل» للشاعر العراقي جميل صدقي الزهاوي ينتقد فيها الاستبداد والتخلف الاجتماعي ويدعو إلى النهوض."
+    },
+    {
+        id: 43,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[قواعد النحو - أسلوب الشرط] ما إعراب الفعل (تدرسْ) في جملة: «إنْ تدرسْ تنجحْ»؟",
+        options: [
+            "فعل مضارع مجزوم لأنه فعل الشرط وعلامة جزمه السكون",
+            "فعل مضارع منصوب وعلامة نصبه الفتحة",
+            "فعل أمر مبني على السكون",
+            "فعل مضارع مرفوع"
+        ],
+        correct: 0,
+        explanation: "(إنْ) حرف شرط جازم يجزم فعلين مضارعين: الأول فعل الشرط (تدرسْ) والثاني جواب الشرط (تنجحْ)."
+    },
+    {
+        id: 44,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[قواعد النحو - التعجب] ما إعراب كلمة (السماءَ) في أسلوب التعجب القياسي: «ما أجملَ السماءَ!»؟",
+        options: [
+            "فاعل مرفوع",
+            "مفعول به منصوب وعلامة نصبه الفتحة الظاهرة (المتعجب منه)",
+            "خبر مرفوع",
+            "تمييز منصوب"
+        ],
+        correct: 1,
+        explanation: "في صيغة (ما أفعله)، الاسم الواقع بعد فعل التعجب (السماءَ) يُعرب دائماً مفعولاً به منصوباً."
+    },
+    {
+        id: 45,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        question: "[الصرف - الإعلال] ما نوع الإعلال الحاصل في الفعل (قالَ) وأصله (قَوَلَ)؟",
+        options: [
+            "إعلال بالقلب (قُلبت الواو ألفاً لتحركها وانفتاح ما قبلها)",
+            "إعلال بالحذف",
+            "إعلال بالتسكين",
+            "إبدال"
+        ],
+        correct: 0,
+        explanation: "تحركت الواو في (قَوَلَ) وانفتح ما قبلها فقُلبت ألفاً فصارت (قالَ)، ويُسمى هذا إعلالاً بالقلب."
+    },
+    {
+        id: 46,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[المدح والذم] ما إعراب كلمة (الصدقُ) في جملة: «نِعْمَ الخُلُقُ الصدقُ»؟",
+        options: [
+            "فاعل مرفوع",
+            "مبتدأ مؤخر مرفوع (المخصوص بالمدح) وجملة (نعم الخلق) قبله خبر مقدم",
+            "مفعول به منصوب",
+            "حال منصوبة"
+        ],
+        correct: 1,
+        explanation: "نعم: فعل ماضٍ جامد لإنشاء المدح، الخلق: فاعل مرفوع، الصدقُ: المخصوص بالمدح يُعرب مبتدأ مؤخراً مرفوعاً."
+    },
+    {
+        id: 47,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[البلاغة - التشبيه] في قولنا: «العلمُ نورٌ»، ما نوع التشبيه الوارد في الجملة؟",
+        options: [
+            "تشبيه تام الأركان",
+            "تشبيه بليغ (حُذفت منه أداة التشبيه ووجه الشبه)",
+            "تشبيه تمثيلي",
+            "استعارة تصريحية"
+        ],
+        correct: 1,
+        explanation: "ذُكر المشبه (العلم) والمشبه به (نور) فقط، وحُذفت الأداة ووجه الشبه، لذا فهو تشبيه بليغ."
+    },
+    {
+        id: 48,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        question: "[الممنوع من الصرف] ما علامة جر كلمة (بدمشقَ) في قولنا: «مررتُ بدمشقَ العريقةِ»؟",
+        options: [
+            "الكسرة الظاهرة",
+            "الفتحة نيابة عن الكسرة لأنه اسم ممنوع من الصرف (علم مؤنث)",
+            "الياء",
+            "السكون"
+        ],
+        correct: 1,
+        explanation: "(دمشق) علم مؤنث زائد على ثلاثة أحرف، فيُمنع من الصرف ويُجر بالفتحة نيابة عن الكسرة ما لم يُعرّف بـ (ال) أو يُضف."
+    },
+    {
+        id: 49,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        question: "[المشتقات] ما وزن اسم الفاعل من الفعل الثلاثي (صامَ)؟",
+        options: [
+            "صائم (على وزن فاعل)",
+            "مَصوم",
+            "صوّام",
+            "صيام"
+        ],
+        correct: 0,
+        explanation: "اسم الفاعل من الثلاثي الأجوف (صام) يُصاغ على وزن (فاعل) بقلب ألفه همزة: صائم."
+    },
+    {
+        id: 50,
+        subject: "اللغة العربية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[الأدب العباسي - منهاج البكالوريا] الشاعر العباسي الذي اشتهر بوصف معاناته مع الفقر في قصيدة «ألا في سبيل المجد» / «الفقر» بالمنهاج السوري هو:",
+        options: [
+            "ابن الرومي",
+            "المتنبي",
+            "أبو تمام",
+            "البحتري"
+        ],
+        correct: 0,
+        explanation: "ابن الرومي (علي بن العباس) عُرف بدقة الوصف والتصوير النفسي في قصيدته المقررة حول معاناة الفقر."
+    },
+
+    // ========================================================================
+    // 6. اللغة الإنجليزية — المنهاج السوري الحديث Emar 12 (8 أسئلة)
+    // ========================================================================
+    {
+        id: 51,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "[Emar 12 - Grammar: Causative] I didn't repair my laptop myself; I _______ yesterday.",
+        options: [
+            "had it repaired",
+            "have repaired it",
+            "had repaired it",
+            "was repairing it"
+        ],
+        correct: 0,
+        explanation: "في قاعدة السببية (Causative Have) في كتاب Emar 12: نستخدم (have/had + object + V3) للدلالة على أن شخصاً آخر قام بالعمل نيابة عنا."
+    },
+    {
+        id: 52,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "[Emar 12 - Grammar: Wishes] I don't speak French well. I wish I _______ French fluently.",
+        options: [
+            "speak",
+            "spoke",
+            "will speak",
+            "have spoken"
+        ],
+        correct: 1,
+        explanation: "للتعبير عن التمني في الحاضر (I wish) نرجع خطوة بالزمن إلى الماضي البسيط (Past Simple: spoke)."
+    },
+    {
+        id: 53,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        isLtr: true,
+        question: "[Emar 12 - Passive Voice] People believe that education is the key to success. -> It _______ that education is the key to success.",
+        options: [
+            "believes",
+            "is believed",
+            "was believing",
+            "has believed"
+        ],
+        correct: 1,
+        explanation: "في صيغة المبني للمجهول غير الشخصي (Impersonal Passive) في منهاج البكالوريا السوري: It + is + V3 (is believed) + that..."
+    },
+    {
+        id: 54,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "[Emar 12 - Tenses] By next June, the students _______ their final Baccalaureate exams.",
+        options: [
+            "will have finished",
+            "finished",
+            "are finishing",
+            "have finished"
+        ],
+        correct: 0,
+        explanation: "وجود (By + وقت في المستقبل) يدل على المستقبل التام (Future Perfect: will have + V3)."
+    },
+    {
+        id: 55,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "[Emar 12 - Vocabulary & Idioms] To 'burn the midnight oil' means to _______.",
+        options: [
+            "waste money carelessly",
+            "study or work late into the night",
+            "start a fire in the kitchen",
+            "give up easily"
+        ],
+        correct: 1,
+        explanation: "من المصطلحات (Idioms) الهامة في منهاج Emar 12: تعني الدراسة أو العمل بجد حتى وقت متأخر من الليل."
+    },
+    {
+        id: 56,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متقدم",
+        isLtr: true,
+        question: "[Emar 12 - Reported Questions] He asked me, 'Where do you live?' -> He asked me _______.",
+        options: [
+            "where did I live",
+            "where I lived",
+            "where do I live",
+            "where I live"
+        ],
+        correct: 1,
+        explanation: "في السؤال المنقول (Reported Question) نحول صيغة السؤال إلى جملة خبرية (فاعل ثم فعل) ونحول المضارع البسيط إلى ماضٍ بسيط (where I lived)."
+    },
+    {
+        id: 57,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        isLtr: true,
+        question: "[Emar 12 - Relative Pronouns] Damascus, _______ is the oldest continuously inhabited capital in the world, has a rich history.",
+        options: [
+            "who",
+            "which",
+            "where",
+            "whose"
+        ],
+        correct: 1,
+        explanation: "في جملة الوصل غير المحددة (Non-defining relative clause) نستخدم (which) للإشارة إلى غير العاقل (دمشق)."
+    },
+    {
+        id: 58,
+        subject: "اللغة الإنجليزية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        isLtr: true,
+        question: "[Emar 12 - Modals of Deduction] Ali's car is outside, so he _______ be at home right now.",
+        options: [
+            "must",
+            "can't",
+            "shouldn't",
+            "needn't"
+        ],
+        correct: 0,
+        explanation: "نستخدم (must + base verb) للتعبير عن الاستنتاج المنطقي شبه المؤكد في الحاضر (لابد أنه في المنزل)."
+    },
+
+    // ========================================================================
+    // 7. الفلسفة والعلوم الإنسانية — المنهاج السوري للثالث الثانوي الأدبي (8 أسئلة)
+    // ========================================================================
+    {
+        id: 59,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[نظرية المعرفة] الفيلسوف الذي انطلق من الشك المنهجي للوصول إلى اليقين بقوله: «أنا أفكر إذن أنا موجود» هو:",
+        options: [
+            "رينيه ديكارت",
+            "ديفيد هيوم",
+            "جان جاك روسو",
+            "كارل ماركس"
+        ],
+        correct: 0,
+        explanation: "الكوجيتو الديكارتي «أنا أفكر إذن أنا موجود» هو الحقيقة اليقينية الأولى التي توصل إليها ديكارت عبر الشك المنهجي."
+    },
+    {
+        id: 60,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[المنطق الرمزي والحديث] في المنطق الرياضي، تكون قضية الوصل (ق ∧ ك) صادقة في حالة واحدة فقط هي:",
+        options: [
+            "إذا كانت القضيتان (ق) و (ك) صادقتين معاً",
+            "إذا كانت إحداهما كاذبة والأخرى صادقة",
+            "إذا كانت القضيتان كاذبتين معاً",
+            "تكون صادقة دائماً"
+        ],
+        correct: 0,
+        explanation: "رابط الوصل (و / ∧) يشترط صدق الطرفين معاً لتكون القضية المركبة صادقة، ويكذب إذا كذب أحدهما أو كلاهما."
+    },
+    {
+        id: 61,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[علم النفس] تُعرّف «الذاكرة» في علم النفس بأنها عملية معرفية تمر بثلاث مراحل متتالية هي:",
+        options: [
+            "التشفير (الترميز)، التخزين، الاسترجاع",
+            "النسيان، التذكر، الإدراك",
+            "الإحساس، الانتباه، الانفعال",
+            "التخيل، الحلم، التفكير"
+        ],
+        correct: 0,
+        explanation: "تعمل الذاكرة البشرية عبر استقبال المعلومات وترميزها (Encoding)، ثم حفظها وتخزينها (Storage)، ثم استدعائها عند الحاجة (Retrieval)."
+    },
+    {
+        id: 62,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "[علم الاجتماع] يُعدّ العلامة العربي «ابن خلدون» المؤسس الحقيقي لعلم الاجتماع وسماه في مقدمته الشهيرة:",
+        options: [
+            "علم العمران البشري",
+            "علم السياسة المدنية",
+            "علم النفس التربوي",
+            "الفلسفة الأولى"
+        ],
+        correct: 0,
+        explanation: "ابتكر ابن خلدون في القرن الرابع عشر «علم العمران البشري» لدراسة الظواهر الاجتماعية وقوانين تطور المجتمعات."
+    },
+    {
+        id: 63,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[الأخلاق والقيم] يرى الفيلسوف العربي «أبو نصر الفارابي» في كتابه «آراء أهل المدينة الفاضلة» أن الغاية القصوى للإنسان هي تحقيق:",
+        options: [
+            "الثروة المادية",
+            "السعادة القصوى من خلال التعاون والفضيلة",
+            "السلطة المطلقة",
+            "العزلة عن المجتمع"
+        ],
+        correct: 1,
+        explanation: "يرى الفارابي أن الإنسان مدني بالطبع ولا يبلغ الكمال والسعادة إلا في مجتمع فاضل يتعاون أفراده على الخير."
+    },
+    {
+        id: 64,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "متقدم",
+        question: "[فلسفة العلوم] يرى الفيلسوف «كارل بوبر» أن المعيار الحقيقي للتمييز بين النظرية العلمية واللاعلمية هو:",
+        options: [
+            "القابلية للتكذيب (التفنيد التجريبي)",
+            "التصويت بالأغلبية",
+            "القدم التاريخي للنظرية",
+            "الاتفاق مع التقاليد"
+        ],
+        correct: 0,
+        explanation: "قدم كارل بوبر معيار القابلية للتكذيب (Falsifiability)، أي إمكانية اختبار النظرية تجريبياً وإثبات خطئها إن لم تطابق الواقع."
+    },
+    {
+        id: 65,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "[المنطق الصوري] في مربع التقابل بين القضايا الحملية، العلاقة بين القضية الكلية الموجبة (ك م) والكلية السالبة (ك س) هي علاقة:",
+        options: [
+            "تناقض",
+            "تضاد",
+            "تداخل",
+            "دخول تحت التضاد"
+        ],
+        correct: 1,
+        explanation: "القضيتان الكلية الموجبة والكلية السالبة تتفقان في الكم (كلية) وتختلفان في الكيف (موجبة/سالبة)، فالعلاقة بينهما تضاد (لا تصدقان معاً وقد تكذبان معاً)."
+    },
+    {
+        id: 66,
+        subject: "الفلسفة والعلوم الإنسانية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[علم النفس - الذكاء] من هو العالم الذي وضع مفهوم «الذكاءات المتعددة» (اللغوي، المنطقي، المكاني، الاجتماعي...)؟",
+        options: [
+            "هوارد غاردنر",
+            "سيغموند فرويد",
+            "إيفان بافلوف",
+            "جان بياجيه"
+        ],
+        correct: 0,
+        explanation: "طور عالم النفس هوارد غاردنر نظرية الذكاءات المتعددة رافضاً حصر الذكاء في مقياس واحد (IQ)."
+    },
+
+    // ========================================================================
+    // 8. التاريخ الحديث والمعاصر — المنهاج السوري للثالث الثانوي الأدبي (6 أسئلة)
+    // ========================================================================
+    {
+        id: 67,
+        subject: "التاريخ الحديث والمعاصر",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "[تاريخ سوريا المعاصر] اندلعت الثورة السورية الكبرى ضد الاحتلال الفرنسي عام 1925 من جبل العرب بقيادة القائد العام:",
+        options: [
+            "سلطان باشا الأطرش",
+            "إبراهيم هنانو",
+            "صالح العلي",
+            "يوسف العظمة"
+        ],
+        correct: 0,
+        explanation: "قاد سلطان باشا الأطرش الثورة السورية الكبرى عام 1925 التي وحدت جميع المناطق السورية ضد الانتداب الفرنسي."
+    },
+    {
+        id: 68,
+        subject: "التاريخ الحديث والمعاصر",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "[عيد الجلاء في سوريا] في أي تاريخ تم جلاء آخر جندي فرنسي عن أرض الجمهورية العربية السورية؟",
+        options: [
+            "8 آذار 1963",
+            "17 نيسان 1946",
+            "24 تموز 1920",
+            "6 تشرين الأول 1973"
+        ],
+        correct: 1,
+        explanation: "يُحتفل في سوريا بعيد الجلاء الوطني في 17 نيسان من كل عام، ذكرى خروج آخر جندي أجنبي عن التراب السوري عام 1946."
+    },
+    {
+        id: 69,
+        subject: "التاريخ الحديث والمعاصر",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[معركة ميسلون] استُشهد وزير الحربية السوري البطل يوسف العظمة في معركة ميسلون دفاعاً عن دمشق بتاريخ:",
+        options: [
+            "24 تموز 1920",
+            "17 نيسان 1946",
+            "2 تشرين الثاني 1917",
+            "29 أيار 1945"
+        ],
+        correct: 0,
+        explanation: "وقعت معركة ميسلون الخالدة في 24 تموز 1920 بين الجيش السوري الفتي بقيادة يوسف العظمة والقوات الفرنسية الغازية بقيادة غورو."
+    },
+    {
+        id: 70,
+        subject: "التاريخ الحديث والمعاصر",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[الاستعمار الحديث - سايكس بيكو] اتفاقية سايكس - بيكو السرية لتقسيم المشرق العربي عام 1916 عُقدت بين:",
+        options: [
+            "بريطانيا وفرنسا (بموافقة روسيا القيصرية)",
+            "ألمانيا وإيطاليا",
+            "الولايات المتحدة والاتحاد السوفيتي",
+            "إسبانيا والبرتغال"
+        ],
+        correct: 0,
+        explanation: "وقع الاتفاقية الدبلوماسي البريطاني مارك سايكس والفرنسي فرانسوا جورج بيكو عام 1916 لاقتسام بلاد الشام والعراق."
+    },
+    {
+        id: 71,
+        subject: "التاريخ الحديث والمعاصر",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[القضية الفلسطينية] أصدر وزير الخارجية البريطاني آرثر بلفور وعده المشؤوم لإقامة وطن قومي لليهود في فلسطين بتاريخ:",
+        options: [
+            "2 تشرين الثاني 1917",
+            "15 أيار 1948",
+            "5 حزيران 1967",
+            "29 تشرين الثاني 1947"
+        ],
+        correct: 0,
+        explanation: "صدر وعد بلفور في 2 تشرين الثاني 1917 خلال الحرب العالمية الأولى تمهيداً لفرض الانتداب البريطاني على فلسطين."
+    },
+    {
+        id: 72,
+        subject: "التاريخ الحديث والمعاصر",
+        tracks: ["all", "literary"],
+        difficulty: "متقدم",
+        question: "[حرب تشرين التحريرية] حقق الجيش العربي السوري والجيش المصري انتصاراً استراتيجياً بتحطيم خط بارليف وخط آلون في حرب:",
+        options: [
+            "حرب تشرين التحريرية (6 تشرين الأول 1973)",
+            "حرب 1948",
+            "عدوان 1956",
+            "حرب 1967"
+        ],
+        correct: 0,
+        explanation: "في السادس من تشرين الأول عام 1973، شنت سوريا ومصر حرب تشرين التحريرية وحطمتا أسطورة الجيش الذي لا يُقهر."
+    },
+
+    // ========================================================================
+    // 9. الجغرافية — المنهاج السوري للثالث الثانوي الأدبي (4 أسئلة)
+    // ========================================================================
+    {
+        id: 73,
+        subject: "الجغرافية",
+        tracks: ["all", "literary"],
+        difficulty: "تأسيسي",
+        question: "[جغرافية السكان] يُقصد بـ «الزيادة الطبيعية للسكان» الفرق بين:",
+        options: [
+            "معدل المواليد ومعدل الوفيات خلال عام واحد",
+            "الهجرة الداخلية والهجرة الخارجية",
+            "سكان الريف وسكان المدن",
+            "الذكور والإناث"
+        ],
+        correct: 0,
+        explanation: "الزيادة الطبيعية للسكان = معدل المواليد الخام - معدل الوفيات الخام (وتُقاس عادة بالألف)."
+    },
+    {
+        id: 74,
+        subject: "الجغرافية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[الموارد المائية في سوريا] يُعدّ أطول نهر يجري في الأراضي السورية ويمثل شريان الحياة للزراعة وتوليد الطاقة الكهرومائية:",
+        options: [
+            "نهر الفرات",
+            "نهر العاصي",
+            "نهر بردى",
+            "نهر الخابور"
+        ],
+        correct: 0,
+        explanation: "نهر الفرات هو أكبر وأطول الأنهار في سوريا، وأُقيم عليه سد الفرات مشكلاً بحيرة الأسد."
+    },
+    {
+        id: 75,
+        subject: "الجغرافية",
+        tracks: ["all", "literary"],
+        difficulty: "متوسط",
+        question: "[التنمية الاقتصادية والمناخ] يسود في الساحل السوري (اللاذقية وطرطوس) مناخ:",
+        options: [
+            "المناخ المتوسطي الرطب (حار جاف صيفاً، دافئ ماطر شتاءً)",
+            "المناخ الصحراوي الجاف",
+            "المناخ القطبي",
+            "المناخ الاستوائي"
+        ],
+        correct: 0,
+        explanation: "تطل المنطقة الساحلية السورية على البحر الأبيض المتوسط فيسودها المناخ المتوسطي الرطب."
+    },
+    {
+        id: 76,
+        subject: "الجغرافية",
+        tracks: ["all", "literary"],
+        difficulty: "متقدم",
+        question: "[جغرافية الطاقة والموارد] تتركز معظم حقول النفط والغاز الطبيعي في الجمهورية العربية السورية في:",
+        options: [
+            "الجزيرة السورية والبادية (الحسكة ودير الزور وتدمر)",
+            "المنطقة الجنوبية فقط",
+            "سلسلة جبال لبنان الشرقية",
+            "هضبة الجولان"
+        ],
+        correct: 0,
+        explanation: "تتركز الثروة النفطية والغازية في شمال شرق سوريا (الرميلان، الجبسة، العمر) وفي البادية السورية قرب تدمر."
+    },
+
+    // ========================================================================
+    // 10. التربية الوطنية — مادة مشتركة في السبر الترشيحي والبكالوريا (4 أسئلة)
+    // ========================================================================
+    {
+        id: 77,
+        subject: "التربية الوطنية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        question: "[الدستور والسلطات] تتوزع السلطات الدستورية في الدولة الحديثة وفق مبدأ الفصل بين السلطات إلى ثلاث سلطات هي:",
+        options: [
+            "السلطة التشريعية، السلطة التنفيذية، السلطة القضائية",
+            "السلطة العسكرية، السلطة المالية، السلطة الإعلامية",
+            "البلديات، المحافظات، النقابات",
+            "الوزارة، البرلمان، الأحزاب"
+        ],
+        correct: 0,
+        explanation: "يقوم النظام الدستوري على الفصل والتعاون بين السلطات الثلاث: التشريعية (مجلس الشعب)، التنفيذية (رئاسة الجمهورية ومجلس الوزراء)، والقضائية."
+    },
+    {
+        id: 78,
+        subject: "التربية الوطنية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[المواطنة وسيادة القانون] يُقصد بـ «سيادة القانون» في الدولة الحديثة أن:",
+        options: [
+            "يخضع جميع الأفراد والمؤسسات والسلطات لأحكام القانون دون استثناء أو تمييز",
+            "يُطبق القانون على فئة معينة فقط",
+            "القرارات الفردية تعلو على الدستور",
+            "القوانين اختيارية غير ملزمة"
+        ],
+        correct: 0,
+        explanation: "سيادة القانون تعني سمو الدستور والقانون على الجميع، ومساواة المواطنين أمام القضاء في الحقوق والواجبات."
+    },
+    {
+        id: 79,
+        subject: "التربية الوطنية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "متوسط",
+        question: "[التنمية المستدامة] تهدف «التنمية المستدامة» إلى تلبية حاجات الجيل الحاضر دون:",
+        options: [
+            "المساس بقدرة الأجيال القادمة على تلبية حاجاتها وحماية البيئة",
+            "استخدام التكنولوجيا الحديثة",
+            "تطوير التعليم والبحث العلمي",
+            "تحقيق النمو الاقتصادي"
+        ],
+        correct: 0,
+        explanation: "التنمية المستدامة توازن بين الأبعاد الاقتصادية والاجتماعية والبيئية لضمان حقوق الأجيال الحالية والمستقبلية."
+    },
+    {
+        id: 80,
+        subject: "التربية الوطنية",
+        tracks: ["all", "scientific", "literary"],
+        difficulty: "تأسيسي",
+        question: "[الحقوق والواجبات] يُعدّ الدفاع عن الوطن وصون وحدته الوطنية وأداء الخدمة والمساهمة في بنائه من:",
+        options: [
+            "الواجبات الدستورية والوطنية المقدسة لكل مواطن",
+            "الأمور الثانوية",
+            "مهام المؤسسات الدولية فقط",
+            "الخيارات التجارية"
+        ],
+        correct: 0,
+        explanation: "الانتماء الوطني يربط بين التمتع بالحقوق الدستورية والالتزام بالواجبات الوطنية تجاه المجتمع والدولة."
+    }
+];
+
+/**
+ * ============================================================================
+ * نصائح التأسيس الأكاديمي المخصصة لكل مادة في المنهاج السوري (دورة 2026)
+ * ============================================================================
+ */
+const SUBJECT_RECOMMENDATIONS = {
+    "الرياضيات": {
+        high: "أداؤك ممتاز في الرياضيات! أساسك في التحليل والأعداد العقدية يؤهلك للبدء فوراً بحل مسائل الوحدات ونماذج الدورات الامتحانية السورية.",
+        medium: "مستواك جيد، ننصحك بمراجعة جدول النهايات الشهيرة، قواعد الاشتقاق، وخواص التابع اللوغاريتمي والأسي لمدة أسبوعين قبل الدخول في المسائل الشاملة.",
+        low: "تحتاج إلى دورة تأسيسية مركزة في أساسيات الجبر، دراسة تغيرات التوابع، والمتتاليات لتعويض الانقطاع منذ عام 2012 قبل التعمق في العقدية والتكامل."
+    },
+    "الفيزياء": {
+        high: "استيعابك لمفاهيم الفيزياء السورية رائع! ركز الآن على استنتاج المعادلات التفاضلية للنواسات وحل مسائل التيار المتناوب والمغناطيسية.",
+        medium: "قاعدتك الفيزيائية جيدة؛ راجع قوانين التحريك، علاقات الدور الخاص للنواسات الثلاثة، ومفاهيم التدفق المغناطيسي وعامل الاستطاعة.",
+        low: "ابدأ بمراجعة مبادئ الميكانيك والواحدات الدولية، ثم انتقل تدريجياً لفهم الحركة التوافقية البسيطة وقوانين الكهرباء والمغناطيسية."
+    },
+    "الكيمياء": {
+        high: "متمكن جداً من مفاهيم الكيمياء المقررة! ركز على مسائل المعايرة الحجمية، التوازن الكيميائي، وتفاعلات الكيمياء العضوية.",
+        medium: "مستوى جيد؛ راجع معادلات التحولات النووية، قوانين سرعة التفاعل وثابت التوازن، وحساب الـ pH للحموض والأسس القوية والضعيفة.",
+        low: "خصص أسبوعين لمراجعة الحساب الكيميائي (عدد المولات والتركيز)، ثم ادرس الوحدات بالترتيب: النووية، السرعة، التوازن، ثم العضوية."
+    },
+    "علم الأحياء": {
+        high: "استيعابك لوحدات علم الأحياء (العصبية والوراثة والهرمونات) ممتاز! ستتمكن من تحصيل علامة عالية جداً في هذه المادة.",
+        medium: "مستوى جيد؛ ركز على فهم آلية كمون العمل والنقل المشبكي، وحل مسائل الوراثة المندلية والمرتبطة بالجنس.",
+        low: "تحتاج إلى قراءة مركزة وتلخيص مخططات الجهاز العصبي، الغدد الصم، وأساسيات الوراثة (DNA/RNA) لبناء ذاكرة علمية مترابطة."
+    },
+    "اللغة العربية": {
+        high: "تمتلك حساً لغوياً وإعرابياً متميزاً! ابدأ بدراسة قصائد المنهاج السوري (الجسر، حتام تغفل، الفقر) والتدرب على كتابة الموضوع الأدبي والإجباري.",
+        medium: "أداؤك مقبول، يُنصح بمراجعة قواعد النحو المقررة (أسلوب الشرط، التعجب، المدح والذم، الممنوع من الصرف) والصور البيانية.",
+        low: "ابدأ بمراجعة قواعد الإعراب الأساسية والصرف (المشتقات والإعلال) قبل حفظ الشواهد الشعرية في كتاب البكالوريا."
+    },
+    "اللغة الإنجليزية": {
+        high: "مستواك في منهاج Emar 12 قوي جداً! ركز على حفظ مفردات الكتاب، المصطلحات (Idioms)، والتدرب على صياغة المواضيع.",
+        medium: "قاعدتك جيدة؛ راجع أزمنة الأفعال، صيغة المبني للمجهول (Passive)، السببية (Causative)، والكلام المنقول (Reported Speech).",
+        low: "خصص وقتاً يومياً لمراجعة الأزمنة الأساسية وبناء حصيلة من مفردات كتاب Emar 12 لتتمكن من فهم نصوص القراءة والإجابة بدقة."
+    },
+    "الفلسفة والعلوم الإنسانية": {
+        high: "تفكيرك المنطقي والتحليلي ناضج وممتاز! يمكنك التوجه مباشرة لدراسة وحدات الفلسفة والمنطق وعلم النفس والاجتماع.",
+        medium: "أداؤك جيد؛ تدرب على تحليل النصوص الفلسفية، وضبط قواعد المنطق الصوري والرمزي، والتمييز بين المذاهب المعرفية.",
+        low: "ابدأ بقراءة مبسطة لمبادئ المنطق ونظرية المعرفة لتعتاد على المصطلحات الفلسفية وأسلوب الإجابة المنهجي في البكالوريا."
+    },
+    "التاريخ الحديث والمعاصر": {
+        high: "معلوماتك التاريخية حول تاريخ سوريا الحديث والقضية الفلسطينية ممتازة! ركز على الربط بين الأسباب والنتائج والتسلسل الزمني.",
+        medium: "مستوى جيد؛ راجع محطات الثورة السورية الكبرى 1925، معركة ميسلون، مراحل الجلاء، وتطورات القضية الفلسطينية.",
+        low: "ننصحك برسم خط زمني لأهم أحداث التاريخ السوري الحديث والمعاصر لتسهيل الحفظ والفهم المترابط."
+    },
+    "الجغرافية": {
+        high: "استيعابك للمفاهيم الجغرافية والسكانية والاقتصادية ممتاز! ركز على قراءة الخرائط وتحليل الجداول الإحصائية.",
+        medium: "مستوى جيد؛ راجع مفاهيم جغرافية السكان، الأقاليم المناخية في سوريا، وتوزع الموارد المائية والنفطية.",
+        low: "ابدأ بمراجعة الأساسيات الجغرافية للوطن العربي وسوريا (التضاريس، المناخ، السكان، والموارد الاقتصادية)."
+    },
+    "التربية الوطنية": {
+        high: "وعيك الدستوري والوطني ممتاز، وستحقق علامة شبه تامة في هذه المادة بسهولة.",
+        medium: "مستوى جيد؛ راجع مفاهيم الدستور، مبدأ الفصل بين السلطات، والمواطنة والتنمية المستدامة.",
+        low: "قراءة مركزة لملخصات التربية الوطنية كفيلة بضمان علامتها الكاملة في السبر والامتحان النهائي."
+    }
+};
+
+/**
+ * ============================================================================
+ * إدارة حالة التطبيق (Application State Management)
+ * ============================================================================
+ */
+class DiagnosticExamApp {
+    constructor() {
+        this.sound = new SoundEngine();
+        this.studentName = "";
+        this.selectedTrack = "scientific";
+        this.timerMinutes = 0;
+        
+        this.activeQuestions = [];
+        this.currentIndex = 0;
+        this.userAnswers = {}; // { questionId: selectedOptionIndex }
+        this.flaggedQuestions = new Set();
+        
+        this.timerInterval = null;
+        this.secondsRemaining = 0;
+        this.secondsElapsed = 0;
+        this.examStartTime = null;
+
+        this.reviewFilter = "all";
+        this.reviewSubjectFilter = "ALL";
+        this.navSubjectFilter = "ALL";
+
+        this.cacheDOM();
+        this.bindEvents();
+        this.checkSavedSession();
+    }
+
+    cacheDOM() {
+// ... existing code ... -->
+        this.statCorrectCount = document.getElementById("statCorrectCount");
+        this.statWrongCount = document.getElementById("statWrongCount");
+        this.statSkippedCount = document.getElementById("statSkippedCount");
+        this.statTimeTaken = document.getElementById("statTimeTaken");
+        this.statSyrianEquivalent = document.getElementById("statSyrianEquivalent");
+        this.scoreCircleVisual = document.getElementById("scoreCircleVisual");
+        this.finalPercentageText = document.getElementById("finalPercentageText");
+// ... existing code ... -->
+        const percentage = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+        const maxBacTotal = this.selectedTrack === "literary" ? 2200 : 2400;
+        const equivalentScore = Math.round((percentage / 100) * maxBacTotal);
+
+        // تحديث واجهة الملخص العلوي
+        const trackTitleMap = {
+            scientific: "الفرع العلمي - المنهاج السوري",
+            literary: "الفرع الأدبي - المنهاج السوري",
+            all: "المسار الشامل - المنهاج السوري"
+        };
+        this.reportStudentTitle.textContent = `التقرير التشخيصي للطالب: ${this.studentName} (${trackTitleMap[this.selectedTrack] || ""})`;
+        this.statCorrectCount.textContent = correctCount;
+        this.statWrongCount.textContent = wrongCount;
+        this.statSkippedCount.textContent = skippedCount;
+        this.statTimeTaken.textContent = this.formatDuration(this.secondsElapsed);
+        if (this.statSyrianEquivalent) {
+            this.statSyrianEquivalent.textContent = `${equivalentScore} / ${maxBacTotal}`;
+        }
+
+        this.finalPercentageText.textContent = `${percentage}%`;
+        this.finalFractionText.textContent = `${correctCount} / ${total}`;
+        const deg = Math.round((percentage / 100) * 360);
+        this.scoreCircleVisual.style.setProperty("--score-deg", `${deg}deg`);
+
+        // تحديد مستوى الجاهزية
+        let badgeText = "";
+        let badgeStyle = "";
+        let diagnosis = "";
+
+        if (percentage >= 80) {
+            badgeText = "🏆 مستوى متقدم — مؤهل بقوة لاجتياز السبر الترشيحي والبكالوريا";
+            badgeStyle = "background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981;";
+            diagnosis = "نتيجة ممتازة ومبشرة جداً! رغم الانقطاع الدراسي منذ عام 2012، لا تزال مفاهيمك الأساسية في المنهاج السوري حاضرة بقوة. يمكنك الدخول مباشرة في دراسة الكتب الرسمية وحل نماذج الدورات الامتحانية السورية.";
+        } else if (percentage >= 60) {
+            badgeText = "⭐ مستوى جيد جداً — أساس متين يحتاج مراجعة مركزة";
+            badgeStyle = "background: rgba(0, 245, 212, 0.16); color: #00f5d4; border: 1px solid #00f5d4;";
+            diagnosis = "أداؤك جيد جداً ويدل على أرضية معرفية سليمة تؤهلك للنجاح في السبر الترشيحي. تحتاج فقط إلى دورة تنشيطية سريعة لمدة أسبوعين لسد بعض الفجوات في القوانين والقواعد.";
+        } else if (percentage >= 40) {
+            badgeText = "📘 مستوى متوسط — يحتاج خطة تأسيس مرحلية";
+            badgeStyle = "background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b;";
+            diagnosis = "نتيجة منطقية جداً بعد انقطاع طويل عن المدرسة. لديك مفاتيح الفهم الأساسية، ولكنك بحاجة إلى شهر من التأسيس المنظم في المواد الأساسية لاستعادة اللياقة الذهنية.";
+        } else {
+            badgeText = "🌱 مرحلة الانطلاق — خطة تأسيس شاملة من الصفر";
+            badgeStyle = "background: rgba(199, 125, 255, 0.2); color: #c77dff; border: 1px solid #c77dff;";
+            diagnosis = "لا تقلق إطلاقاً من هذه النتيجة؛ فالابتعاد عن الدراسة لسنوات يجعل استرجاع القوانين أمراً طبيعياً. هذا الاختبار كشف لك بدقة من أين تبدأ في المنهاج السوري: خصص 4 إلى 6 أسابيع للتأسيس التدريجي وستلاحظ قفزة هائلة.";
+        }
+// ... existing code ... -->
